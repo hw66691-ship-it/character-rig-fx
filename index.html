@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102f38">
+  <title>角色制作室 · Character Rig FX</title>
+  <meta name="description" content="九个可直接操作的 Blender 角色与绑骨演示。在浏览器检查骨架、手势、权重与打击特效。">
+  <meta property="og:title" content="Character Rig FX · 角色制作室">
+  <meta property="og:description" content="Inspect a rig, compare hand poses and replay combat effects right in your browser.">
+  <meta property="og:image" content="https://hw66691-ship-it.github.io/character-rig-fx/docs/media/cover.png">
+  <link rel="icon" href="docs/media/aster-portrait.png">
+  <link rel="stylesheet" href="docs/gallery.css">
+  <script defer src="docs/gallery.js"></script>
+</head>
+<body>
+  <header class="top wrap">
+    <a class="brand" href="./">Character Rig <em>FX</em></a>
+    <nav>
+      <a href="#demos" data-en="Demos">演示库</a>
+      <a href="#setup" data-en="Install">安装</a>
+      <a href="https://github.com/hw66691-ship-it/character-rig-fx">GitHub ↗</a>
+      <a href="?lang=en" id="lang" lang="en" hreflang="en" aria-label="English">EN</a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <div class="intro">
+        <div class="small"><i></i> Blender &nbsp; / &nbsp; Codex Skill &nbsp; · &nbsp; v2.0</div>
+        <h1 data-en="Character Rig FX">角色制作室</h1>
+        <p data-en="Rig in Blender. Check joints, compare hand poses and replay each strike frame by frame in a browser.">用 Blender 绑骨、调动作、做打击特效。在浏览器逐帧核对手势和命中位置。</p>
+        <div class="links">
+          <a class="primary" href="assets/examples/aster.html" data-en="Explore Aster in 3D  ↗">打开 3D 演示　↗</a>
+          <a class="under" href="https://github.com/hw66691-ship-it/character-rig-fx/releases/latest/download/character-rig-fx.zip" data-en="Get the Skill  ↓">下载 Skill　↓</a>
+        </div>
+      </div>
+      <a class="art" href="assets/examples/aster.html">
+        <img src="docs/media/aster-portrait.png" width="600" height="574" alt="Aster">
+        <span class="small">01 / ASTER</span>
+      </a>
+    </section>
+    <section id="demos">
+      <div class="head">
+        <h2 data-en="Explore nine demos">九个交互演示</h2>
+        <p data-en="Use a WebGL 2 browser. Player controls are in Chinese.">支持 WebGL 2 的浏览器即可查看，无需安装 Blender。</p>
+      </div>
+      <div class="features">
+        <article>
+          <div class="stage">
+            <a href="assets/examples/aster.html" class="shot">
+              <img id="still" src="docs/media/hands0.jpg" width="680" height="450" alt="Aster · Open hand">
+            </a>
+            <div class="switch" id="compare" role="group" aria-label="Aster">
+              <button type="button" aria-pressed="true" data-img="hands0" data-en="Open hand">张手</button>
+              <button type="button" aria-pressed="false" data-img="hands1" data-en="Grasp">握持</button>
+              <button type="button" aria-pressed="false" data-img="aster" data-en="Model">模型</button>
+              <button type="button" aria-pressed="false" data-img="aster-rig" data-en="Rig">骨架</button>
+              <button type="button" aria-pressed="false" data-img="aster-weights" data-en="Weights">权重</button>
+            </div>
+          </div>
+          <div class="small">01 / ASTER</div>
+          <h3><a href="assets/examples/aster.html" data-en="Compare hand poses ↗">巡航员 · 同帧手势　↗</a></h3>
+          <p data-en="Compare open and closed fingers at frame 40. Switch to the model, rig or weight map to inspect the strike at 0.67 s.">张手与握持都停在第 40 帧。切换模型、骨架与权重，查看双脉冲第 0.67 秒的姿势。</p>
+        </article>
+        <article>
+          <div class="stage">
+            <a href="assets/examples/ember.html" class="shot">
+              <img id="motion" src="docs/media/ember.jpg" width="810" height="560" alt="Ember · blade trail">
+            </a>
+            <div class="switch"><button type="button" id="play" aria-pressed="false">播放动图</button></div>
+          </div>
+          <div class="small">02 / EMBER</div>
+          <h3><a href="assets/examples/ember.html" data-en="Replay the strike ↗">赤狐 · 焰刃突袭　↗</a></h3>
+          <p data-en="Open the viewer to switch between hit, block and miss. Watch for the second impact at 0.82 seconds.">进入演示，切换命中、格挡与落空。第一刀过后，留意第 0.82 秒出现的二段命中。</p>
+        </article>
+      </div>
+      <div class="trio">
+        <a href="assets/examples/ray.html">
+          <img loading="lazy" src="docs/media/ray.jpg" width="810" height="560" alt="Ray">
+          <div class="small">03 / RAY</div>
+          <h3 data-en="Wings and tail ↗">星潮鳐 · 翼膜与长尾　↗</h3>
+        </a>
+        <a href="assets/examples/moon.html">
+          <img loading="lazy" src="docs/media/moon.jpg" width="810" height="560" alt="Moon">
+          <div class="small">04 / MOON</div>
+          <h3 data-en="Tentacle motion ↗">月灯水母 · 触须联动　↗</h3>
+        </a>
+        <a href="assets/examples/beacon.html">
+          <img loading="lazy" src="docs/media/beacon.jpg" width="810" height="560" alt="Beacon">
+          <div class="small">05 / BEACON</div>
+          <h3 data-en="Mechanical pivots ↗">巡航探灯 · 机械转轴　↗</h3>
+        </a>
+      </div>
+      <div class="rows">
+        <a href="assets/examples/landmarks.html"><span class="small">06</span><strong data-en="Landmark editor">双视图标骨</strong><span data-en="Place joints and export a skeleton plan">调整关节位置，导出骨点计划</span><b>↗</b></a>
+        <a href="assets/examples/pose.html"><span class="small">07</span><strong data-en="Bend test">关节试弯</strong><span data-en="Find the frame with maximum bend">定位到最大弯曲帧，检查关节变形</span><b>↗</b></a>
+        <a href="assets/examples/compare.html"><span class="small">08</span><strong data-en="Visual comparison">外观对照</strong><span data-en="Compare the same six views before and after">在六个相同视角下对照修正前后</span><b>↗</b></a>
+        <a href="assets/examples/seabreeze.html"><span class="small">09</span><strong data-en="Pattern viewer">海风短袖</strong><span data-en="Select S05 to highlight two matching seams">选择 S05，查看衣片与袖片的接缝</span><b>↗</b></a>
+      </div>
+    </section>
+    <section id="setup">
+      <div>
+        <div class="small">GET STARTED</div>
+        <h2 data-en="Use it in Codex">在 Codex 中使用</h2>
+        <a class="primary" href="https://github.com/hw66691-ship-it/character-rig-fx/releases/latest/download/character-rig-fx.zip" data-en="Download ZIP  ·  12.2 MB ↓">下载安装包　12.2 MB ↓</a>
+      </div>
+      <div class="prepare">
+        <p data-en="Extract the ZIP. Place the character-rig-fx folder inside ~/.codex/skills/ and start a new Codex session. Attach your character and try the prompt below.">解压后，将 character-rig-fx 文件夹放进 ~/.codex/skills/。新开会话，附上原画或模型，试试这条指令。</p>
+        <blockquote data-en="Use $character-rig-fx on a copy of my character. Rig and skin it, animate one strike and deliver an editable Blender file, a GLB and a frame-by-frame review page.">用 $character-rig-fx 保留原件，在副本上绑骨、蒙皮，做一次攻击。交付可编辑的 Blender 工程、GLB 和能逐帧检查的演示。</blockquote>
+        <p data-en="For authoring, use Python 3.9+ and Blender. The toolkit was tested in Blender 5.2.2 LTS on macOS ARM64.">制作需要 Python 3.9+ 和 Blender。实测环境为 macOS ARM64 与 Blender 5.2.2 LTS。</p>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a href="https://github.com/hw66691-ship-it/character-rig-fx" class="brand">Character Rig <em>FX</em></a>
+    <nav>
+      <a href="https://github.com/hw66691-ship-it/character-rig-fx/releases" data-en="Releases">发布记录</a>
+      <a href="https://github.com/hw66691-ship-it/character-rig-fx/blob/main/docs/verification.md" data-en="Validation">复验说明</a>
+      <a href="https://github.com/hw66691-ship-it/character-rig-fx/blob/main/THIRD_PARTY_NOTICES.md" data-en="Credits">素材与许可</a>
+    </nav>
+  </footer>
+</body>
+</html>
