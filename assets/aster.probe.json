@@ -1,0 +1,11 @@
+{
+  "schema":"motion-probe/1","track":"Pulse","sample_hz":30,
+  "probes":["Root","spine_02","head","hand_l","hand_r","foot_l","foot_r"],
+  "locks":[
+    {"bone":"foot_l","start":0,"end":1.6,"tolerance":0.0001},
+    {"bone":"foot_r","start":0,"end":1.6,"tolerance":0.0001}
+  ],
+  "stretch":{"limit":1.42,"meshes":["Chestplate"]},
+  "min_path":{"hand_l":0.8,"hand_r":1.0},
+  "floor":{"z":0,"tolerance":0.002},"loop_tolerance":0.0005
+}

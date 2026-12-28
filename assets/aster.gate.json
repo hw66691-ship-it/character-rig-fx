@@ -1,0 +1,19 @@
+{
+  "schema":"rig-delivery/1",
+  "chains":[
+    ["Root","pelvis","spine_01","spine_02","spine_03","neck_01","head"],
+    ["Root","spine_03","clavicle_l","upperarm_l","lowerarm_l","hand_l","index_01_l","index_02_l","index_03_l"],
+    ["Root","spine_03","clavicle_r","upperarm_r","lowerarm_r","hand_r","index_01_r","index_02_r","index_03_r"],
+    ["Root","pelvis","thigh_l","calf_l","foot_l","ball_l"],
+    ["Root","pelvis","thigh_r","calf_r","foot_r","ball_r"]
+  ],
+  "weighted":["pelvis","head","spine_03","upperarm_l","upperarm_r","lowerarm_l","lowerarm_r","hand_l","hand_r","index_03_l","index_03_r","foot_l","foot_r"],
+  "no_controls":true,
+  "actions":{
+    "Idle":{"seconds":2.4,"turn_deg":{"spine_01":1}},
+    "Signal":{"seconds":2,"turn_deg":{"upperarm_r":25,"lowerarm_r":40}},
+    "TakeHold":{"seconds":2,"turn_deg":{"index_01_r":5,"index_02_r":5}},
+    "Pulse":{"seconds":1.6,"turn_deg":{"spine_02":5,"upperarm_r":42,"upperarm_l":42}}
+  },
+  "limits":{"influences":4,"primitives":10,"triangles":24000,"bytes":2400000}
+}

@@ -1,0 +1,11 @@
+{
+  "schema": "wear-plan/1",
+  "source": "Body",
+  "armature": "Rig",
+  "max_distance": 0.08,
+  "max_influences": 4,
+  "targets": [
+    {"mesh": "Shirt", "bones": ["spine", "chest"]},
+    {"mesh": "Hair", "bones": ["head"], "max_distance": 0.18, "max_influences": 1}
+  ]
+}

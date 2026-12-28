@@ -1,0 +1,19 @@
+{
+  "schema": "character-preview/1",
+  "title": "星潮鳐",
+  "clip": "Glide",
+  "aliases": {"Glide": "巡游"},
+  "weightBone": "Wing2.L",
+  "fps": 24,
+  "view": {"direction":[-0.58,0.88,1],"target":[0,1.31,-0.70],"ground":-1.65,"zoom":0.89},
+  "wake": {
+    "seconds": 0.78,
+    "velocity": [0,0.16,-1.92],
+    "loop": true,
+    "sources": [
+      {"node":"Wing4.L","local":[0,0.665,0],"width":0.064,"color":"#42E8FA"},
+      {"node":"Wing4.R","local":[0,0.665,0],"width":0.064,"color":"#42E8FA"},
+      {"node":"Tail6","local":[0,0.52,0],"width":0.038,"color":"#FDB052"}
+    ]
+  }
+}

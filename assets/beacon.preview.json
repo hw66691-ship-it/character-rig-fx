@@ -1,0 +1,1 @@
+{"schema":"character-preview/1","title":"巡航探灯","clip":"sweep","fps":30,"aliases":{"sweep":"水平扫描与俯仰"},"view":{"direction":[0.48,0.29,1],"ground":0,"zoom":0.92},"weightBone":"Iris","pins":[{"time":0.5,"bone":"Turret","label":"0.50 s · 正向极限"},{"time":1,"bone":"Iris","label":"1.00 s · 镜头仰角"},{"time":1.5,"bone":"Turret","label":"1.50 s · 反向极限"}]}

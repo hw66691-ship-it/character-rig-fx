@@ -1,0 +1,1140 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>标骨工作台</title>
+<style>
+:root{--bg:#f0f4f9;--navy:#152d48;--muted:#64788e;--line:#d6e0ec;--paper:#fff;--warm:#e74e28;--tint:#fff0e9;--soft:#f4f7fb;--mono:"SFMono-Regular",Consolas,monospace;color:var(--navy);background:var(--bg);font:14px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif}
+*{box-sizing:border-box}
+body,h1,h2,p{margin:0}
+body{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+button,input,select{font:inherit;color:inherit;min-width:0;min-height:35px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;line-height:1.3}
+button,select,summary,input[type=checkbox],label.toggle{cursor:pointer;-webkit-tap-highlight-color:transparent}
+button{display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;font-weight:550;user-select:none}
+button:disabled{color:#94a4b6;cursor:default;opacity:.7}
+button:enabled:hover{border-color:#99acc0;background:#f6f9fc}
+button:enabled:active{transform:translateY(1px)}
+button:focus-visible,input:focus-visible,select:focus-visible,canvas:focus-visible,summary:focus-visible{outline:2px solid #2364be;outline-offset:2px}
+input[type=checkbox]{margin:0;accent-color:var(--warm);height:16px;width:16px;min-height:0;flex:none}
+input[type=number]{font-family:var(--mono);font-size:13px;font-feature-settings:"tnum";padding-inline:8px;-moz-appearance:textfield;appearance:textfield}
+input[type=number]::-webkit-inner-spin-button{appearance:none}
+input.invalid,select.invalid{border-color:var(--warm);background:var(--tint)}
+label.toggle{display:inline-flex;gap:7px;align-items:center;white-space:nowrap;position:relative}
+button.primary{background:var(--warm);color:#fff;border-color:var(--warm)}
+button.primary:enabled:hover{background:#c73b18;border-color:#c73b18}
+button.action{background:var(--navy);color:white;border-color:var(--navy)}
+button.action:enabled:hover{background:#28496c;color:white;border-color:#28496c}
+button.ghost{border-color:transparent;background:transparent}
+button[aria-pressed=true]{color:#ae3213;background:var(--tint);border-color:#facbbb}
+button.mini{padding:4px 9px;font-size:12px;min-height:30px}
+header{display:flex;align-items:center;gap:17px;padding:12px clamp(14px,2vw,36px);background:white;border-bottom:1px solid var(--line)}
+h1{font-size:19px;letter-spacing:.025em;font-weight:750;white-space:nowrap;display:flex;align-items:center;gap:11px}
+h1:before{content:"";background:var(--warm);display:block;height:22px;width:5px;border-radius:4px}
+#model{font-size:14px;color:var(--muted);border-left:1px solid var(--line);padding-left:17px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0}
+#facts{font-size:12px;color:var(--muted);white-space:nowrap}
+header nav{display:flex;gap:8px;align-items:center;margin-left:auto}
+header nav button{padding-inline:16px}
+[hidden]{display:none!important}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(305px,24vw,365px);gap:14px;flex:1;min-height:0;padding:14px}
+section,aside{border:1px solid var(--line);border-radius:14px;background:var(--paper);min-width:0}
+section{display:flex;flex-direction:column;overflow:hidden}
+#tools{border-bottom:1px solid var(--line);display:flex;align-items:center;gap:9px 13px;padding:11px 14px;flex-wrap:wrap}
+#tools>*{min-width:0}
+#tools .toggle{font-size:13px}
+#preset{max-width:155px;font-size:13px}
+#undo,#redo{padding-inline:9px}#progress{font-size:12px;color:#b03613;align-self:center;padding-inline:3px}@media (max-width:1120px) and (min-width:491px){#progress{display:none}}
+#steps{display:flex;gap:6px;margin-left:auto}
+#viewMode{width:78px;font-size:13px}
+#boards{flex:1;min-height:0;display:flex;overflow:hidden}
+.view{flex:1;min-width:0;position:relative;background:#f8fafe;overflow:hidden;isolation:isolate}
+.view+.view{border-left:1px solid var(--line)}
+.view h2{position:absolute;top:13px;left:14px;display:flex;align-items:center;gap:9px;font-size:15px;font-weight:700;line-height:1.2;pointer-events:none;padding:5px 8px;background:#f8fafeed;border-radius:5px}
+.view.active h2:before{content:"";display:inline-block;background:var(--warm);border-radius:20px;width:7px;height:7px}
+.view h2 span{font:12px var(--mono);color:var(--muted)}
+canvas{display:block;position:absolute;width:100%;height:100%;inset:0;touch-action:none;outline-offset:-2px;cursor:grab;user-select:none;-webkit-user-select:none}
+.zoom{position:absolute;right:13px;bottom:13px;display:flex;gap:2px;padding:2px;border:1px solid var(--line);border-radius:9px;background:#ffffffee}
+.zoom button{font-size:17px;padding:0 8px;min-height:30px;min-width:30px;border:none;background:none;font-weight:500}
+.zoom button[data-scale="0"]{font:12px var(--mono);min-width:53px}
+.axis{position:absolute;left:15px;bottom:20px;color:var(--muted);font-size:11px;pointer-events:none;background:#f8fafeeb;border-radius:5px;padding:2px 6px}
+footer{display:flex;gap:10px;align-items:center;border-top:1px solid var(--line);font-size:12px;color:var(--muted);padding:10px 15px;min-height:40px}
+#status{flex:1;overflow-wrap:anywhere}
+#status.error{color:#b33414}
+#status.ok{color:#0e6e58}
+#focus{white-space:nowrap}
+aside{display:flex;flex-direction:column;overflow:hidden}
+#tabs{display:flex;gap:15px;padding:7px 18px 0;border-bottom:1px solid var(--line);flex-shrink:0}
+#tabs button{flex:1;border:none;border-bottom:3px solid transparent;border-radius:0;padding:9px 0 13px;color:var(--muted);font-size:15px;background:white}
+#tabs [aria-pressed=true]{color:var(--navy);border-color:var(--warm);font-weight:700}
+.pane{display:flex;flex-direction:column;gap:15px;overflow:auto;min-height:0;padding:17px;scrollbar-width:thin;overscroll-behavior:contain}
+.pane label:not(.toggle){display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:550}
+.pane p,.sub{font-size:12px;font-weight:400;color:var(--muted);line-height:1.6}
+.pane select,.pane input:not([type=checkbox]){width:100%;text-overflow:ellipsis}
+.line{display:flex;align-items:center;gap:7px}
+.split{justify-content:space-between}
+.line>button{flex:1}
+.line>button.fit{flex:none}
+.stack{display:grid;gap:8px}
+.title{font-size:13px;font-weight:650}
+#bone{font-weight:650}
+#desc{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;font-family:var(--mono);color:var(--muted)}
+#idx{font:12px var(--mono);color:var(--muted)}
+#boneRow select{flex:1}
+#boneRow button{font-size:20px;width:31px;padding:0}
+#endpoints{padding:3px;display:flex;gap:4px;background:var(--soft);border-radius:9px}
+#endpoints button{flex:1;min-height:32px;font-size:13px;border-color:transparent;background:transparent;color:var(--muted)}
+#endpoints button[aria-pressed=true]{background:var(--paper);border-color:#d3deeb;color:var(--warm);font-weight:700}
+#coords{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#coords label{font-size:12px;letter-spacing:.03em;font-weight:700;padding:0 1px}
+#coords input{font-weight:500}
+#radiusRow{display:flex;align-items:center;gap:14px}
+#radiusRow label{flex:1}
+#radiusRow input{font-weight:500}
+#radiusRow .sub{max-width:52%}
+.notice{padding:10px 12px;background:var(--soft);border-radius:8px;display:grid;gap:6px;overflow-wrap:anywhere}
+.notice strong{font-size:13px}
+#bindings{flex:1;overflow:auto}
+.pane>*{flex-shrink:0}
+#candidates{display:grid;align-content:start;gap:3px;min-height:118px;flex:1 1 118px;overflow-y:auto;scrollbar-width:thin}
+#candidates label{display:flex;flex-direction:row;gap:9px;font-weight:450;align-items:center;padding:7px 8px;border:1px solid transparent;border-radius:7px;cursor:pointer}
+#candidates label:has(input:checked){background:var(--soft)}
+#candidates label:hover{border-color:var(--line)}
+#candidates label span{flex:1;overflow-wrap:anywhere}
+#candidates label small{color:var(--muted);font:11px var(--mono);max-width:45%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#whichObject{max-width:100%}
+details{border-top:1px solid var(--line);padding-top:11px}
+summary{font-size:13px;font-weight:600}
+details>div{margin-top:12px}
+#editFields{gap:12px}
+#delete{color:#ac361e}
+#notes{font-size:12px}
+dialog{border:1px solid var(--line);border-radius:16px;width:min(465px,94vw);padding:22px;color:var(--navy);max-height:90dvh}
+dialog::backdrop{background:#10243c55}
+dialog p,dialog ol{margin:12px 0;line-height:1.7}
+dialog ol{padding-left:20px;color:#344d64;font-size:14px}
+dialog li+li{margin-top:7px}
+dialog h2{font-size:19px}
+dialog .line{justify-content:flex-end;margin-top:18px}
+dialog button{max-width:120px}
+#wait{position:fixed;inset:0;background:var(--bg);display:grid;place-items:center;font-size:15px;padding:22px;overflow-wrap:anywhere;z-index:5}
+@media(max-height:715px){.pane{gap:11px;padding:13px 15px}#tabs button{padding:6px 0 10px}#tools{padding-block:8px}header{padding-block:9px}main{padding:10px;gap:10px}.notice{padding-block:8px}}
+@media(max-width:1130px){#tools{gap:8px;padding-inline:9px}#steps{margin-left:0}#facts{display:none}#tools .toggle{font-size:12px}.axis{bottom:52px;left:7px}.zoom{right:8px;bottom:9px}}
+@media(max-width:960px) and (orientation:landscape){main{grid-template-columns:minmax(0,1fr) 267px;gap:8px;padding:8px}.pane{padding:12px;gap:10px}#tools{gap:7px;padding:7px}#tools button,#tools select{font-size:12px;min-height:30px}#tools #undo,#tools #redo{padding-inline:6px}.axis{display:none}#viewMode{width:69px;padding-inline:6px}#preset{width:104px;padding-inline:6px}header{gap:9px}header nav button{padding-inline:10px}footer{min-height:0;padding:6px 9px}.view h2{left:5px;top:6px;font-size:13px}}
+@media(max-width:760px),(max-width:960px) and (orientation:portrait){
+body{height:auto;min-height:100dvh;overflow:auto}main{display:flex;flex-direction:column;gap:10px;padding:10px}
+header{padding:9px 13px;gap:8px}header nav{gap:5px}header nav button{font-size:13px;padding-inline:9px}#model{display:none}h1{font-size:16px;gap:7px}
+section{flex:none}#boards{height:clamp(285px,47dvh,575px);flex:none}#tools{gap:7px 10px;justify-content:flex-start}#steps{margin-left:auto}
+#tools select,#tools button{min-height:33px;padding:5px 8px;font-size:12px}#preset{max-width:142px}#viewMode{width:70px}
+#tabs button{min-height:42px}.pane{overflow:visible}.pane select,.pane input:not([type=checkbox]),.pane button{min-height:39px;font-size:16px}
+.pane button{font-size:14px}#candidates{grid-template-columns:repeat(auto-fit,minmax(147px,1fr));max-height:345px;flex:none}#candidates label small{display:none}
+footer{font-size:12px;padding:6px 11px;gap:6px}.view h2{font-size:13px;left:5px;top:6px}.view h2 span{font-size:11px}.axis{display:none}.zoom button{min-height:34px}
+}
+@media(max-width:490px){#steps{margin-left:auto}#tools{gap:6px 8px}#tools label.toggle{font-size:12px}#tools #preset{max-width:125px}#tools #steps{width:100%;justify-content:flex-end}.view h2{padding-left:5px}.view h2.active:before{display:none}.zoom{right:5px;bottom:5px}.zoom button{min-height:31px;padding-inline:5px;min-width:29px}#steps button{min-width:45px}#undo,#redo{padding-inline:6px}}
+@media(max-width:490px){#boards{height:clamp(270px,35dvh,340px)}}
+@media(max-width:355px){header nav button span{display:none}header{padding-inline:9px}header nav button{padding-inline:6px}.zoom{gap:0}.zoom button[data-scale="0"]{min-width:44px}.view h2 span{display:none}}
+@media(orientation:landscape) and (max-height:535px) and (min-width:630px){
+body{height:100dvh;overflow:hidden}main{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:6px;padding:6px}
+.pane{overflow:auto;gap:9px;padding:10px}.pane select,.pane input:not([type=checkbox]),.pane button{min-height:32px;font-size:13px}
+section{display:flex}#boards{height:auto;flex:1}header{padding-block:5px}header nav button{min-height:30px}footer{display:none}
+#tools{padding:5px 7px;gap:5px}#tools button,#tools select{min-height:29px;padding:3px 5px}#steps button{min-width:30px}
+#tools .toggle{gap:4px}footer:has(.error){display:flex;position:fixed;z-index:3;bottom:5px;left:7px;right:7px;background:white;border:1px solid #ffd4bf;border-radius:7px;padding:5px}footer:has(.error) button{display:none}.view h2{font-size:12px}.zoom button{min-height:27px;min-width:27px}.zoom button[data-scale="0"]{min-width:45px}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>标骨工作台</h1><span id="model"></span><span id="facts"></span>
+  <nav>
+    <button id="help" class="ghost">帮助</button>
+    <button id="import">导入<span>JSON</span></button>
+    <button id="export" class="primary">导出<span>JSON</span></button>
+    <input type="file" id="json" accept=".json,application/json" hidden>
+  </nav>
+</header>
+<main>
+<section aria-label="模型定位">
+  <div id="tools">
+    <select id="preset" aria-label="骨架预设">
+      <option value="original">导入的骨架</option><option value="human">双足</option>
+      <option value="humanTail">双足 · 长尾</option><option value="humanWing">双足 · 双翼</option>
+      <option value="beast">四足</option><option value="beastTail">四足 · 长尾</option>
+      <option value="dragon">四足 · 长尾双翼</option><option value="serpent">长身 · 无足</option>
+    </select>
+    <select id="viewMode" aria-label="视图"><option value="both">双视图</option><option value="front">正面</option><option value="side">右侧</option></select>
+    <label class="toggle" title="按 .L / .R 镜像同名骨的端点"><input id="mirror" type="checkbox" checked>镜像</label>
+    <label class="toggle" title="同步移动原本连接在一起的父骨和子骨端点"><input id="link" type="checkbox" checked>联动</label>
+    <div id="steps"><span id="progress" hidden>尚未导出</span><button id="undo" title="撤销 Cmd / Ctrl Z">撤销</button><button id="redo" title="重做 Shift Cmd / Ctrl Z">重做</button></div>
+  </div>
+  <div id="boards">
+    <div id="front" class="view active">
+      <canvas id="a" aria-label="正面，横轴 X，竖轴 Z" tabindex="0"></canvas>
+      <h2>正面 <span>X / Z</span></h2>
+      <span class="axis">角色左侧在右 →</span>
+      <div class="zoom"><button data-scale="-1" aria-label="正面缩小">−</button><button data-scale="0" title="完整显示正面">100%</button><button data-scale="1" aria-label="正面放大">+</button></div>
+    </div>
+    <div id="side" class="view">
+      <canvas id="b" aria-label="右侧，横轴 Y，竖轴 Z" tabindex="0"></canvas>
+      <h2>右侧 <span>Y / Z</span></h2>
+      <span class="axis">← 面朝前方</span>
+      <div class="zoom"><button data-scale="-1" aria-label="右侧缩小">−</button><button data-scale="0" title="完整显示右侧">100%</button><button data-scale="1" aria-label="右侧放大">+</button></div>
+    </div>
+  </div>
+  <footer><span id="status" role="status">拖动关节调整位置，拖动空白平移，滚轮或双指缩放。</span><button id="focus" class="mini">聚焦选中</button><button id="fit" class="mini">全景</button></footer>
+</section>
+<aside>
+  <div id="tabs"><button id="tabBone" aria-pressed="true">关节定位</button><button id="tabBind" aria-pressed="false">蒙皮范围</button></div>
+  <div class="pane" id="joints">
+    <div class="stack">
+      <div class="line split"><label for="bone" class="title">当前骨骼</label><span id="idx"></span></div>
+      <div id="boneRow" class="line">
+        <button class="fit" id="prev" aria-label="上一根">‹</button><select id="bone" aria-label="当前骨骼"></select><button class="fit" id="next" aria-label="下一根">›</button>
+      </div>
+      <div id="desc"></div>
+    </div>
+    <div id="endpoints"><button data-point="head" aria-pressed="true">起点</button><button data-point="tail" aria-pressed="false">终点</button></div>
+    <div class="stack">
+      <div class="line split"><span class="title">世界坐标</span><span class="sub">Blender 单位</span></div>
+      <div id="coords">
+        <label>X 左右<input id="x" type="number" inputmode="decimal" step="any"></label>
+        <label>Y 前后<input id="y" type="number" inputmode="decimal" step="any"></label>
+        <label>Z 高低<input id="z" type="number" inputmode="decimal" step="any"></label>
+      </div>
+    </div>
+    <div id="radiusRow">
+      <label>影响半径<input type="number" id="radius" step="any" min="0" inputmode="decimal" placeholder="自动"></label>
+      <span class="sub">按模型实际尺寸填写，留空自动计算。</span>
+    </div>
+    <div class="line"><button id="place" aria-pressed="false">点选放置</button><button id="advance" class="action">下一骨点</button></div>
+    <div class="notice" id="hint"><strong id="hintTitle">定位提示</strong><p id="hintInfo"></p></div>
+    <details id="more"><summary>骨骼与层级</summary>
+      <div id="editFields" class="stack">
+        <label>骨骼名称<input id="rename" type="text" autocomplete="off" maxlength="63"></label>
+        <label>父骨骼<select id="parent"></select></label>
+        <label>骨骼滚转角（弧度）<input id="roll" type="number" step="any" placeholder="0"></label>
+        <label class="toggle"><input id="deform" type="checkbox" checked>参与蒙皮</label>
+        <div class="line"><button id="add">添加子骨</button><button id="delete">删除此骨</button></div>
+        <label>方案名称<input id="title" type="text" maxlength="128"></label>
+        <button id="reset">恢复初始方案</button>
+      </div>
+    </details>
+  </div>
+  <div id="bindings" class="pane" hidden>
+    <label>网格物体<select id="whichObject"></select></label>
+    <div class="notice"><strong id="bindSummary"></strong><p>点模型切换物体。选一根骨骼为整体跟随，选多根为限定范围内的蒙皮。</p></div>
+    <div class="line"><button id="single">仅当前骨</button><button id="recommend">按位置</button><button id="every">全选</button></div>
+    <input id="filter" type="search" placeholder="筛选骨骼名称" aria-label="筛选骨骼名称">
+    <div id="candidates"></div>
+    <div id="notes"></div>
+  </div>
+</aside>
+</main>
+<dialog id="manual">
+  <h2>从两个方向对齐关节</h2>
+  <ol>
+    <li>先选接近模型的预设。正面用来定左右与高度，右侧用来定前后。角色面向 −Y，左肢位于 +X。</li>
+    <li>点骨骼或端点后拖动。两幅图共享高度。也可开「点选放置」在图中落点，或直接填世界坐标。拖动空白平移，滚轮、双指或加减按钮缩放。</li>
+    <li>「镜像」成对调整 .L 和 .R。「联动」保持原本相接的关节。左右不对称时关掉镜像。</li>
+    <li>在「骨骼与层级」增加尾节、调整父骨或更改名称。父骨排在子骨之前。关掉参与蒙皮可设为控制骨。</li>
+    <li>逐个查看「蒙皮范围」。单骨适合剑、眼球和盔甲，多骨适合皮肤。位置推荐是初始估计，尤其要检查衣物和贴身附件。</li>
+    <li>导出 rig-plan/1 JSON 后，在 Blender 的绑定步骤中使用。页面仅编辑骨架方案，关闭前记得保存 JSON。所有计算留在本地。</li>
+  </ol>
+  <p class="sub">选中画布后按方向键微调，Shift 加大步长。Cmd / Ctrl + Z 撤销，Shift + Cmd / Ctrl + Z 重做。</p>
+  <div class="line"><button class="action" id="dismiss">开始定位</button></div>
+</dialog>
+<div id="wait">正在投影模型…</div>
+<script id="payload" type="application/json">__LANDMARK_PAYLOAD__</script>
+<script>
+'use strict'
+;(()=>{
+const $=id=>document.getElementById(id)
+const payload=$('payload')
+const {objects,lo,hi,plan:provided}=JSON.parse(payload.textContent)
+payload.remove()
+const sub=(a,b)=>a.map((v,i)=>v-b[i]),sum=(a,b)=>a.map((v,i)=>v+b[i]),mul=(a,k)=>a.map(v=>v*k)
+const dist=(a,b)=>Math.hypot(...sub(a,b)),dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2]
+const clamp=(n,a,b)=>Math.min(b,Math.max(a,n)),mix=(a,b,t)=>a+(b-a)*t
+const extent=sub(hi,lo),mid=mul(sum(lo,hi),.5),span=Math.max(...extent)
+const eps=Math.max(span*1e-7,Number.MIN_VALUE),pixelStep=span/1000
+const $all=s=>Array.from(document.querySelectorAll(s)),setPressed=(button,v)=>button.setAttribute('aria-pressed',String(v))
+const clone=x=>JSON.parse(JSON.stringify(x)),fmt=n=>String(+n.toPrecision(5))
+const options=(element,rows)=>element.replaceChildren(...rows.map(([text,key])=>new Option(text,key)))
+function status(text,type=''){
+  $('status').textContent=text
+  $('status').className=type
+}
+const guide='拖动关节定位，拖动空白平移，滚轮或双指缩放。'
+const viewports=[{key:'front',id:'a',axis:0,depth:1},{key:'side',id:'b',axis:1,depth:0}]
+let activeView=viewports[0],gestureOwner=null,selected=1,point='head',mode='bone',selectedObject=0,placing=false
+let plan,initial,initialPreset,statePreset='original',planeX,links,undo=[],redo=[],dirty=false
+
+// Packed ISO-independent little-endian geometry. Only draw buffers are
+// quantized. Coordinate edits are applied to the original JS doubles.
+function bytes(raw){
+  const bin=atob(raw),v=new Uint8Array(bin.length)
+  for(let i=0;i<bin.length;i++)v[i]=bin.charCodeAt(i)
+  return v
+}
+function unpack(o){
+  const num=o.count
+  if(!num)return
+  const raw=bytes(o.data),idx=bytes(o.tris)
+  o.faces=num>65536?new Uint32Array(idx.buffer):new Uint16Array(idx.buffer)
+  o.verts=new Float32Array(num*3)
+  o.colors=new Uint8ClampedArray(num*6)
+  const step=mul(sub(o.hi,o.lo),1/65535),offset=sub(o.lo,mid)
+  for(let i=0,p=0;i<num;i++,p+=12){
+    for(let a=0;a<3;a++)o.verts[3*i+a]=offset[a]+(raw[p+a*2]+256*raw[p+a*2+1])*step[a]
+    const nx=(raw[p+6]<<24>>24)/127,ny=(raw[p+7]<<24>>24)/127,nz=(raw[p+8]<<24>>24)/127
+    for(let k=0;k<2;k++){
+      const u=k?ny:nx,d=k?nx:-ny
+      const light=Math.max(0,-.43*u+.72*nz+.55*d)
+      const shade=.62+.4*light+.07*nz+.08*Math.max(0,d)
+      const gleam=34*Math.pow(Math.max(0,-.19*u+.46*nz+.864*d),13)
+      for(let a=0;a<3;a++)o.colors[6*i+3*k+a]=(raw[p+9+a]*.91+18+1.8*a)*shade+gleam
+    }
+  }
+  delete o.data;delete o.tris
+}
+// Orthographic software rasterizer. A depth test is required for concave
+// meshes, intersecting accessories and mirrored winding. Reuse both maps
+// across edits so joint drags only redraw the lightweight 2D overlay.
+function raster(v,only=-1){
+  const a=v.axis
+  const dim=Math.max(extent[a],extent[2],span*.01)
+  const scale=(innerWidth<600?1140:1550)/dim
+  const w=Math.max(4,Math.ceil(extent[a]*scale)+4),h=Math.max(4,Math.ceil(extent[2]*scale)+4)
+  const canvas=document.createElement('canvas')
+  canvas.width=w;canvas.height=h
+  const c=canvas.getContext('2d'),image=c.createImageData(w,h)
+  const rgba=image.data,depth=new Float32Array(w*h).fill(-Infinity)
+  const ids=only<0?new Uint32Array(w*h):null
+  for(let oi=0;oi<objects.length;oi++){
+    if(only>=0&&oi!==only)continue
+    const {verts,faces,colors,count}=objects[oi]
+    if(!count)continue
+    const x=new Float32Array(count),y=new Float32Array(count),z=new Float32Array(count)
+    for(let i=0;i<count;i++){
+      x[i]=w*.5+verts[3*i+a]*scale
+      y[i]=h*.5-verts[3*i+2]*scale
+      z[i]=(a?1:-1)*verts[3*i+1-a]
+    }
+    if(!faces.length){
+      for(let i=0;i<count;i++){
+        const k=Math.round(y[i])*w+Math.round(x[i])
+        if(z[i]<depth[k])continue
+        depth[k]=z[i];if(ids)ids[k]=oi+1
+        for(let j=0;j<3;j++)rgba[4*k+j]=colors[6*i+3*a+j]
+        rgba[4*k+3]=255
+      }
+    }
+    for(let j=0;j<faces.length;j+=3){
+      const u=faces[j],s=faces[j+1],t=faces[j+2]
+      const x0=x[u],x1=x[s],x2=x[t],y0=y[u],y1=y[s],y2=y[t]
+      const xa=Math.ceil(Math.min(x0,x1,x2)),xb=Math.floor(Math.max(x0,x1,x2))
+      const ya=Math.ceil(Math.min(y0,y1,y2)),yb=Math.floor(Math.max(y0,y1,y2))
+      if(xa>xb||ya>yb)continue
+      const det=(x1-x0)*(y2-y0)-(x2-x0)*(y1-y0)
+      if(Math.abs(det)<1e-9)continue
+      const ax=(y2-y0)/det,ay=(x0-x2)/det,bx=(y0-y1)/det,by=(x1-x0)/det
+      const c0=6*u+3*a,c1=6*s+3*a,c2=6*t+3*a
+      for(let py=ya;py<=yb;py++){
+        let A=(xa-x0)*ax+(py-y0)*ay,B=(xa-x0)*bx+(py-y0)*by
+        for(let px=xa;px<=xb;px++,A+=ax,B+=bx){
+          if(A<-.000001||B<-.000001||A+B>1.000001)continue
+          const k=py*w+px,C=1-A-B,q=z[u]*C+z[s]*A+z[t]*B
+          if(q<depth[k])continue
+          depth[k]=q
+          if(ids)ids[k]=oi+1
+          for(let d=0;d<3;d++)rgba[k*4+d]=colors[c0+d]*C+colors[c1+d]*A+colors[c2+d]*B
+          rgba[k*4+3]=255
+        }
+      }
+    }
+  }
+  const threshold=3.2/scale
+  for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){
+    const p=y*w+x,d=depth[p]
+    if(d===-Infinity)continue
+    const edge=d-Math.min(depth[p-1],depth[p+1],depth[p-w],depth[p+w])
+    if(edge>threshold){
+      const k=4*p
+      rgba[k]*=.55;rgba[k+1]*=.6;rgba[k+2]*=.7
+    }
+  }
+  c.putImageData(image,0,0)
+  return {canvas,ids,scale,w,h,only}
+}
+function unproject(v,x,y){
+  return [v.cx+(x-v.w*.5)/v.s,v.cz-(y-v.oy)/v.s]
+}
+function project(v,p){return [v.w*.5+(p[v.axis]-v.cx)*v.s,v.oy-(p[2]-v.cz)*v.s]}
+function objectAt(v,x,y){
+  const [u,z]=unproject(v,x,y),{w,h,ids,scale}=v.base
+  const px=Math.round((u-mid[v.axis])*scale+w*.5),py=Math.round((mid[2]-z)*scale+h*.5)
+  return px<0||py<0||px>=w||py>=h?-1:ids[py*w+px]-1
+}
+function image(v,mesh,alpha=1){
+  const p=project(v,mid),w=mesh.w*v.s/mesh.scale,h=mesh.h*v.s/mesh.scale
+  v.ctx.globalAlpha=alpha
+  v.ctx.drawImage(mesh.canvas,p[0]-w/2,p[1]-h/2,w,h)
+  v.ctx.globalAlpha=1
+}
+function bounds(){
+  const min=lo.slice(),max=hi.slice()
+  for(const b of plan.bones)for(const p of [b.head,b.tail])for(let i=0;i<3;i++){
+    min[i]=Math.min(min[i],p[i]);max[i]=Math.max(max[i],p[i])
+  }
+  return {center:mul(sum(min,max),.5),size:sub(max,min)}
+}
+function fit(v,reset=false){
+  if(!v.w||!v.h)return
+  const box=bounds(),pad=v.w<290?14:24
+  const width=$('viewMode').value==='both'?Math.max(box.size[0],box.size[1]):box.size[v.axis]
+  v.baseScale=Math.max(.00000001,Math.min((v.w-2*pad)/Math.max(width,span*.01),(v.h-100)/Math.max(box.size[2],span*.01)))
+  v.oy=v.h*.5-5
+  if(reset||!v.zoom){v.zoom=1;v.cx=box.center[v.axis];v.cz=box.center[2]}
+  v.s=v.baseScale*v.zoom
+}
+function resize(){
+  for(const v of viewports){
+    const w=v.el.clientWidth,h=v.el.clientHeight
+    if(!w||!h)continue
+    const dpr=Math.min(devicePixelRatio||1,2.5)
+    v.w=w;v.h=h
+    v.el.width=Math.round(w*dpr);v.el.height=Math.round(h*dpr)
+    v.ctx.setTransform(dpr,0,0,dpr,0,0)
+    fit(v)
+  }
+  draw()
+}
+function fitAll(){for(const v of viewports)fit(v,true);draw()}
+function zoom(v,relative,u=v.w/2,z=v.oy){
+  if(!relative){fit(v,true);draw();return}
+  const old=unproject(v,u,z)
+  v.zoom=clamp(v.zoom*relative,.3,20);v.s=v.zoom*v.baseScale
+  v.cx=old[0]-(u-v.w/2)/v.s
+  v.cz=old[1]+(z-v.oy)/v.s
+  draw()
+}
+function focus(){
+  const b=plan.bones[selected],o=objects[selectedObject],bind=mode==='bind'
+  const center=bind?mul(sum(o.lo,o.hi),.5):b[point]
+  const size=bind?Math.max(...sub(o.hi,o.lo)):dist(b.head,b.tail)
+  for(const v of viewports){
+    if(!v.w)continue
+    v.cx=center[v.axis];v.cz=center[2]
+    v.zoom=clamp(Math.min(v.w,v.h)*.37/(v.baseScale*Math.max(size,span*.01)),1,12)
+    v.s=v.baseScale*v.zoom
+  }
+  draw()
+}
+function grid(v){
+  const c=v.ctx
+  const raw=46/v.s,mag=10**Math.floor(Math.log10(raw))
+  const step=[1,2,5,10].find(x=>x*mag>=raw)*mag
+  const origin=project(v,[planeX,mid[1],lo[2]])
+  const size=step*v.s
+  c.beginPath();c.lineWidth=1;c.strokeStyle='#eaf0f6'
+  for(let x=origin[0]%size;x<v.w;x+=size){c.moveTo(Math.round(x)+.5,0);c.lineTo(Math.round(x)+.5,v.h)}
+  for(let y=origin[1]%size;y<v.h;y+=size){c.moveTo(0,Math.round(y)+.5);c.lineTo(v.w,Math.round(y)+.5)}
+  c.stroke()
+  c.beginPath();c.strokeStyle='#cbd8e6'
+  if(origin[0]>0&&origin[0]<v.w){c.moveTo(origin[0],0);c.lineTo(origin[0],v.h)}
+  if(origin[1]>0&&origin[1]<v.h){c.moveTo(0,origin[1]);c.lineTo(v.w,origin[1])}
+  c.stroke()
+}
+function segment(c,h,t,color,width){
+  c.beginPath();c.moveTo(...h);c.lineTo(...t);c.strokeStyle=color;c.lineWidth=width;c.stroke()
+}
+function dotAt(c,pos,r,fill,stroke,width=1.5){
+  c.beginPath();c.arc(...pos,r,0,2*Math.PI);c.fillStyle=fill;c.fill()
+  c.lineWidth=width;c.strokeStyle=stroke;c.stroke()
+}
+function draw(){
+  if(!plan)return
+  const b=plan.bones[selected],bind=mode==='bind'
+  const allowed=new Set(plan.bindings[objects[selectedObject].name])
+  for(const v of viewports){
+    if(!v.w||v.el.parentElement.hidden)continue
+    const c=v.ctx
+    c.clearRect(0,0,v.w,v.h);grid(v)
+    image(v,v.base,bind?.2:.97)
+    if(bind){
+      if(v.overlay?.only!==selectedObject)v.overlay=raster(v,selectedObject)
+      image(v,v.overlay)
+    }
+    const target=project(v,b[point])
+    c.save();c.lineCap='round';c.lineJoin='round'
+    if(!bind){
+      c.setLineDash([3,5])
+      segment(c,[0,target[1]],[v.w,target[1]],'#e5553068',1)
+      segment(c,[target[0],0],[target[0],v.h],'#e5553042',1)
+      c.setLineDash([])
+      if(b.radius&&b.deform!==false&&Number.isFinite(b.radius*v.s))dotAt(c,target,b.radius*v.s,'#ff5e2216','#ee613b79',1)
+    }
+    const p=plan.bones.map(x=>({head:project(v,x.head),tail:project(v,x.tail)}))
+    const small=Math.min(v.w,v.h)<280
+    for(let i=0;i<p.length;i++){
+      const bone=plan.bones[i],a=p[i]
+      const hot=bind?allowed.has(bone.name):i===selected
+      if(hot)continue
+      c.globalAlpha=bind?.19:bone.deform===false?.62:.88
+      if(bone.deform===false)c.setLineDash([3,4])
+      segment(c,a.head,a.tail,'#ffffffdf',small?3:4)
+      segment(c,a.head,a.tail,'#153955',small?1.4:2)
+      c.setLineDash([])
+    }
+    for(let i=0;i<p.length;i++){
+      const bone=plan.bones[i],a=p[i]
+      const hot=bind?allowed.has(bone.name):i===selected
+      if(hot)continue
+      c.globalAlpha=bind?.19:.94
+      const r=small?2.5:3.5
+      for(const k of ['head','tail'])dotAt(c,a[k],r,'#fff','#193f5e',1.5)
+    }
+    c.globalAlpha=1
+    for(let i=0;i<p.length;i++){
+      const hot=bind?allowed.has(plan.bones[i].name):i===selected
+      if(!hot)continue
+      const a=p[i]
+      segment(c,a.head,a.tail,'white',6)
+      segment(c,a.head,a.tail,'#e44e28',3)
+      for(const k of ['head','tail'])dotAt(c,a[k],small?4:5,'#fff','#e44e28',2)
+    }
+    if(!bind){
+      dotAt(c,target,small?5:6.5,'#ee4c24','white',2)
+      if(!small&&v.h>285){
+        const label=(short(b.name)+' · '+(point==='head'?'起点':'终点'))
+        c.font='600 12px -apple-system, "PingFang SC", sans-serif'
+        const width=Math.min(c.measureText(label).width+19,v.w*.56)
+        const x=target[0]+width+21<v.w?target[0]+16:target[0]-width-16
+        const y=target[1]-29
+        if(x>3&&y>40&&y<v.h-60){
+          c.fillStyle='#fff8f3f7';c.fillRect(x,y,width,23)
+          c.fillStyle='#a43010';c.textBaseline='middle';c.fillText(label,x+9,y+12,width-18)
+        }
+      }
+    }
+    c.restore()
+    v.el.parentElement.querySelector('[data-scale="0"]').textContent=Math.round(v.zoom*100)+'%'
+  }
+}
+const terms={root:'全局',pelvis:'骨盆',spine:'脊柱',chest:'胸腔',neck:'颈部',head:'头部',
+  thigh:'大腿',shin:'小腿',foot:'脚掌',clavicle:'锁骨',upper_arm:'上臂',forearm:'前臂',hand:'手掌',
+  ear:'耳朵',tail:'尾巴',wing:'翼骨',scarf:'围巾',blade_base:'刀根',blade_tip:'刀尖',
+  upper_front:'前腿上段',lower_front:'前腿下段',paw_front:'前爪',upper_hind:'后腿上段',lower_hind:'后腿下段',paw_hind:'后爪'}
+function short(name){
+  const m=name.match(/^([^\.]+)(?:\.(\d+))?(?:\.([LR]))?$/)
+  if(!m||!Object.hasOwn(terms,m[1]))return name
+  return (m[3]==='L'?'左':m[3]==='R'?'右':'')+terms[m[1]]+(m[2]?' '+Number(m[2]):'')
+}
+function opposite(name){return name.endsWith('.L')?name.slice(0,-1)+'R':name.endsWith('.R')?name.slice(0,-1)+'L':null}
+function preset(kind,name){
+  const bones=[]
+  const ex=extent[0]||.46*span,ey=extent[1]||.28*span,ez=extent[2]||.7*span
+  const rBase=Math.min(ez,span)
+  const xyz=([x,y,z])=>[mid[0]+x*ex,mid[1]+y*ey,lo[2]+z*ez]
+  function bone(id,parent,h,t,r){
+    bones.push({name:id,parent,head:xyz(h),tail:xyz(t),...(r?{radius:rBase*r}:{deform:false})})
+    return t
+  }
+  function chain(parent,head,segments){
+    for(const [name,end,r] of segments){head=bone(name,parent,head,end,r);parent=name}
+  }
+  function trail(parent,head,prefix,pts,side='',radius=.043){
+    chain(parent,head,pts.map((end,i)=>[prefix+'.'+String(i+1).padStart(2,'0')+side,end,radius*(1-.10*i)]))
+  }
+  const quad=kind.startsWith('beast')||kind==='dragon'
+  const tail=kind.endsWith('Tail')||kind==='dragon'
+  const wing=kind==='humanWing'||kind==='dragon'
+  const cy=tail?-.18:0
+  bone('root',null,[0,cy,0],[0,cy,.08])
+  if(kind==='serpent'){
+    const start=[0,.035,.34]
+    chain('root',start,[
+      ['pelvis',[0,-.06,.4],.064],['spine',[0,-.14,.5],.075],
+      ['chest',[0,-.21,.62],.087],['neck',[0,-.29,.78],.075],['head',[0,-.46,.86],.11]])
+    trail('pelvis',start,'tail',[[0,.12,.27],[.09,.20,.21],[.16,.29,.17],[.13,.37,.12],[0,.43,.085],[-.11,.48,.06]],'',.064)
+  }else if(!quad){
+    const cx=wing?.53:1
+    chain('root',[0,cy,.47],[
+      ['pelvis',[0,cy,.55],.086],['spine',[0,cy,.65],.081],['chest',[0,cy,.755],.10],
+      ['neck',[0,cy-.018,.821],.055],['head',[0,cy-.04,.965],.094]])
+    for(const s of [1,-1]){
+      const tag=s===1?'.L':'.R',p=(x,y,z)=>[s*cx*x,cy+y,z]
+      chain('pelvis',p(.073,0,.49),[
+        ['thigh'+tag,p(.09,-.058,.268),.056],['shin'+tag,p(.105,.024,.072),.044],['foot'+tag,p(.105,-.22,.034),.04]])
+      chain('chest',p(.025,0,.739),[
+        ['clavicle'+tag,p(.147,0,.742),.044],['upper_arm'+tag,p(.286,.015,.61),.047],
+        ['forearm'+tag,p(.409,-.051,.505),.039],['hand'+tag,p(.474,-.08,.463),.036]])
+    }
+    if(tail)trail('pelvis',[0,cy+.07,.505],'tail',[[0,.035,.458],[.028,.145,.383],[.07,.277,.336],[.108,.382,.36],[.13,.462,.428]])
+  }else{
+    const back=tail?.106:.34,front=tail?-.267:-.205,hip=[0,back,.573]
+    chain('root',hip,[['pelvis',[0,back-.055,.596],.093],['spine',[0,(front+back)*.5,.62],.105],
+      ['chest',[0,front,.635],.107],['neck',[0,-.344,.776],.074],['head',[0,-.455,.833],.105]])
+    for(const s of [1,-1]){
+      const tag=s===1?'.L':'.R',width=wing?.073:.236
+      for(const fore of [true,false]){
+        const y=fore?front:back,kind=fore?'front':'hind',p=(off,z)=>[s*width,y+off,z]
+        chain(fore?'chest':'pelvis',p(0,.57),[
+          ['upper_'+kind+tag,p(fore?.036:-.048,.325),.059],
+          ['lower_'+kind+tag,p(fore?0:.038,.092),.044],['paw_'+kind+tag,p(-.071,.043),.043]])
+      }
+    }
+    if(tail)trail('pelvis',hip,'tail',[[0,.177,.592],[0,.251,.56],[.035,.334,.512],[.059,.41,.456],[.073,.483,.465]])
+  }
+  if(wing)for(const s of [1,-1]){
+    const y=quad?-.22:0
+    trail('chest',[s*.052,y,.729],'wing',[[s*.161,y+.048,.799],[s*.269,y+.12,.94],[s*.389,y+.19,.858],[s*.484,y+.27,.785]],s===1?'.L':'.R',.042)
+  }
+  return normalize({schema:'rig-plan/1',name,bones})
+}
+function nearest(o,b){
+  const seed=mul(sum(o.lo,o.hi),.5)
+  const direction=sub(b.tail,b.head)
+  let u=clamp(dot(sub(seed,b.head),direction)/Math.max(eps*eps,dot(direction,direction)),0,1)
+  let p=sum(b.head,mul(direction,u))
+  let q=p.map((x,i)=>clamp(x,o.lo[i],o.hi[i]))
+  // Alternating projection accounts for thin, long, angled accessories.
+  for(let k=0;k<4;k++){
+    u=clamp(dot(sub(q,b.head),direction)/Math.max(eps*eps,dot(direction,direction)),0,1)
+    p=sum(b.head,mul(direction,u))
+    q=p.map((x,i)=>clamp(x,o.lo[i],o.hi[i]))
+  }
+  const radius=b.radius||Math.max(dist(b.head,b.tail)*.31,span*.007)
+  return {name:b.name,delta:dist(p,q)/radius,rank:dist(p,q)+.19*dist(p,seed)-.16*radius}
+}
+function suggest(o,bones){
+  const valid=bones.filter(b=>b.deform!==false)
+  if(!valid.length)throw Error('请保留至少一根可参与蒙皮的骨骼。')
+  if(objects.length===1)return valid.map(b=>b.name)
+  const scored=valid.map(b=>nearest(o,b)).sort((a,b)=>a.rank-b.rank)
+  const match=scored.filter(t=>t.delta<1.12)
+  return (match.length?match:scored.slice(0,1)).map(t=>t.name)
+}
+function safeName(s){
+  return typeof s==='string'&&s.trim()===s&&s.length>0&&!/[\u0000-\u001F\u007F]/.test(s)&&new TextEncoder().encode(s).length<=63
+}
+function normalize(raw){
+  if(raw?.schema!=='rig-plan/1'||!Array.isArray(raw.bones)||!raw.bones.length)throw Error('请选择包含骨骼的 rig-plan/1 文件。')
+  const names=new Set()
+  const bones=raw.bones.map((bone,i)=>{
+    if(!safeName(bone?.name)||names.has(bone.name))throw Error('第 '+(i+1)+' 根骨名称无效或重复。')
+    const parent=bone.parent??null
+    if(parent!==null&&!names.has(parent))throw Error(bone.name+' 的父骨须排在它之前。')
+    names.add(bone.name)
+    if(bone.deform!==undefined&&typeof bone.deform!=='boolean')throw Error(bone.name+' 的 deform 必须是布尔值。')
+    if(bone.radius!=null&&(!Number.isFinite(bone.radius)||bone.radius<=0))throw Error(bone.name+' 的半径须为正数。')
+    for(const k of ['head','tail']){
+      const coord=bone[k]
+      if(!Array.isArray(coord)||coord.length!==3||!coord.every(Number.isFinite))throw Error(bone.name+' 需要有效的三个世界坐标。')
+      if(coord.some((x,a)=>Math.abs(x-mid[a])>span*1e5))throw Error(bone.name+' 离模型过远，请核对单位和坐标。')
+    }
+    if(dist(bone.head.map(Math.fround),bone.tail.map(Math.fround))<=1e-6)throw Error(bone.name+' 的起点与终点重合。')
+    const copy={name:bone.name,parent,head:[...bone.head],tail:[...bone.tail]}
+    if(bone.deform!==undefined)copy.deform=bone.deform
+    if(bone.roll!=null){
+      if(!Number.isFinite(bone.roll))throw Error(bone.name+' 的滚转角无效。')
+      copy.roll=bone.roll
+    }
+    if(bone.radius!=null)copy.radius=bone.radius
+    return copy
+  })
+  const valid=new Set(bones.filter(b=>b.deform!==false).map(b=>b.name))
+  if(!valid.size)throw Error('至少需要一根可参与蒙皮的骨骼。')
+  const bindings=Object.create(null)
+  const source=raw.bindings
+  for(const o of objects){
+    const input=source&&Object.hasOwn(source,o.name)?source[o.name]:source?.['*']
+    const list=Array.isArray(input)?[...new Set(input.filter(x=>valid.has(x)))]:[]
+    bindings[o.name]=list.length?list:suggest(o,bones)
+  }
+  return {schema:'rig-plan/1',name:typeof raw.name==='string'&&raw.name.trim()?raw.name.trim():'Character',bones,bindings}
+}
+function jointGraph(){
+  links=new Map()
+  const names=new Map(plan.bones.map((b,i)=>[b.name,i]))
+  const fathers=new Map()
+  const root=k=>{while(fathers.has(k))k=fathers.get(k);return k}
+  const put=(k,f)=>{if(root(k)!==root(f))fathers.set(root(k),root(f))}
+  const centers=[]
+  for(let i=0;i<plan.bones.length;i++){
+    const b=plan.bones[i],parent=names.get(b.parent),mirror=names.get(opposite(b.name))
+    if(parent!==undefined){
+      const a=plan.bones[parent]
+      if(dist(a.tail,b.head)<eps)put(i*2,parent*2+1)
+      else if(dist(a.head,b.head)<eps)put(i*2,parent*2)
+    }
+    if(mirror!==undefined&&mirror>i)centers.push((plan.bones[mirror].head[0]+b.head[0])*.5)
+  }
+  for(let i=0;i<plan.bones.length*2;i++){
+    const ancestor=root(i)
+    if(!links.has(ancestor))links.set(ancestor,[])
+    links.get(ancestor).push(i)
+  }
+  for(const group of Array.from(links.values()))for(const k of group)links.set(k,group)
+  centers.sort((a,b)=>a-b)
+  planeX=plan.bones.find(b=>b.name==='pelvis')?.head[0]??centers[Math.floor(centers.length/2)]??plan.bones[0].head[0]
+}
+function writePoint(pos){
+  if(pos.some((x,a)=>!Number.isFinite(x)||Math.abs(x-mid[a])>span*1e5))return
+  const slot=selected*2+Number(point==='tail')
+  const move=(k,p)=>{
+    const keys=$('link').checked?links.get(k)||[k]:[k]
+    for(const index of keys)plan.bones[index>>1][index%2?'tail':'head']=[...p]
+    return keys
+  }
+  const moved=move(slot,pos)
+  if($('mirror').checked){
+    const mirror=opposite(plan.bones[selected].name)
+    const i=mirror?plan.bones.findIndex(b=>b.name===mirror):-1
+    if(i>=0&&!moved.includes(i*2+slot%2))move(i*2+slot%2,[2*planeX-pos[0],pos[1],pos[2]])
+  }
+  updateNumbers()
+  draw()
+}
+function updateNumbers(){
+  const b=plan.bones[selected]
+  for(let i=0;i<3;i++){
+    const el=$('xyz'[i]);el.value=fmt(b[point][i]);el.title=String(b[point][i])
+  }
+  $('radius').value=b.radius==null?'':fmt(b.radius)
+  $('radius').title=b.radius==null?'自动':String(b.radius)
+  $('radius').disabled=b.deform===false
+  $('desc').textContent=b.name+'　·　长度 '+fmt(dist(b.head,b.tail))
+  $('desc').title=b.name
+}
+function hint(){
+  const b=plan.bones[selected]
+  const pair=opposite(b.name)
+  const paired=$('mirror').checked&&pair&&plan.bones.some(x=>x.name===pair)
+  const n=$('link').checked?(links.get(selected*2+Number(point==='tail'))||[]).length-1:0
+  const facts=[paired?'左右镜像':'',n?'联动 '+n+' 个邻点':'',b.deform===false?'控制骨':''].filter(Boolean)
+  $('hintTitle').textContent=facts.join(' · ')||'定位提示'
+  let text='正面调整 X 与 Z，右侧调整 Y 与 Z。两侧骨点重叠时，用上方列表切换。'
+  if(/^(upper_arm|forearm|clavicle)/.test(b.name))text='先在正面找到肩、肘和腕的中心，再到右视图确认手臂前后位置。'
+  if(/^(thigh|shin|upper_|lower_|foot|paw)/.test(b.name)&&!b.name.startsWith('upper_arm'))text='让髋、膝、踝落在肢体内部。从右侧确认弯曲方向，不要把膝盖和脚踝压在一条直线上。'
+  if(/^(pelvis|spine|chest|neck|head)/.test(b.name))text='沿躯干中线对齐关节。在右侧确认骨点进入身体内部，避免停在表面。'
+  if(b.deform===false)text='控制骨用于整体移动或挂点，不会分配给任何网格。'
+  if(placing)text='在任一视图单击，将当前骨点移动到点击位置。按 Esc 取消。'
+  $('hintInfo').textContent=text
+}
+function updateSelection(){
+  const b=plan.bones[selected]
+  $('idx').textContent=(selected+1)+' / '+plan.bones.length
+  $('bone').value=String(selected)
+  $('rename').value=b.name
+  $('roll').value=b.roll??''
+  $('title').value=plan.name
+  $('deform').checked=b.deform!==false
+  const count=plan.bones.filter(x=>x.deform!==false).length
+  $('deform').disabled=b.deform!==false&&count<2
+  $('delete').disabled=selected===0||b.deform!==false&&count<2
+  const parents=plan.bones.slice(0,selected).map((x,i)=>[short(x.name),String(i)])
+  options($('parent'),[['无父骨',''],...parents])
+  $('parent').value=b.parent==null?'':String(plan.bones.findIndex(x=>x.name===b.parent))
+  $('parent').disabled=selected===0
+  for(const el of $all('[data-point]'))setPressed(el,el.dataset.point===point)
+  updateNumbers();hint();draw()
+}
+function updateBindings(){
+  const name=objects[selectedObject].name
+  const list=plan.bindings[name],allow=new Set(list),current=plan.bones[selected]
+  $('whichObject').value=String(selectedObject)
+  $('bindSummary').textContent=list.length===1?'整体跟随 · '+short(list[0]):'限定蒙皮 · '+list.length+' 根骨骼'
+  $('single').disabled=current.deform===false
+  $('single').title=current.deform===false?'当前是控制骨，请在关节定位中另选骨骼':'仅跟随 '+current.name
+  const q=$('filter').value.trim().toLowerCase()
+  const previous=$('candidates').scrollTop
+  const frag=document.createDocumentFragment()
+  for(const [i,b] of plan.bones.entries()){
+    if(b.deform===false)continue
+    const title=short(b.name)
+    if(q&&!(title+' '+b.name).toLowerCase().includes(q))continue
+    const row=document.createElement('label')
+    const input=document.createElement('input'),caption=document.createElement('span')
+    input.type='checkbox';input.value=String(i)
+    input.checked=allow.has(b.name);input.disabled=input.checked&&allow.size===1
+    input.onchange=()=>{
+      const next=input.checked?[...list,b.name]:list.filter(x=>x!==b.name)
+      if(next.length)applyBindings(next)
+    }
+    caption.textContent=title
+    row.title=b.name
+    row.append(input,caption)
+    if(title!==b.name){
+      const n=document.createElement('small')
+      n.textContent=b.name;row.append(n)
+    }
+    frag.append(row)
+  }
+  $('notes').textContent=frag.childNodes.length?'控制骨已从候选中排除。每个物体至少保留一根骨。':'没有匹配的可用骨骼。'
+  $('candidates').replaceChildren(frag)
+  $('candidates').scrollTop=previous
+  draw()
+}
+function updateHistory(){
+  $('progress').hidden=!dirty
+  $('undo').disabled=!undo.length
+  $('redo').disabled=!redo.length
+}
+function refresh(refit=false){
+  selected=clamp(selected,0,plan.bones.length-1)
+  jointGraph()
+  $('preset').value=statePreset
+  $('model').textContent=plan.name
+  $('model').title=plan.name
+  $('facts').textContent=plan.bones.length+' 根骨骼 · '+objects.length+' 个物体'
+  options($('bone'),plan.bones.map((b,i)=>[short(b.name),String(i)]))
+  updateHistory()
+  updateSelection()
+  if(mode==='bind')updateBindings()
+  if(refit)fitAll()
+}
+function choose(i,k='head'){
+  selected=(i+plan.bones.length)%plan.bones.length
+  point=k
+  updateSelection()
+}
+function place(on){
+  placing=on
+  setPressed($('place'),on)
+  for(const v of viewports)v.el.style.cursor=on?'crosshair':'grab'
+  hint()
+}
+function tab(which){
+  mode=which
+  $('bindings').hidden=mode!=='bind';$('joints').hidden=mode!=='bone'
+  setPressed($('tabBone'),mode==='bone');setPressed($('tabBind'),mode==='bind')
+  place(false)
+  if(mode==='bind'){
+    updateBindings()
+    status('点击模型选中物体。淡色部分仅供参考，橙色骨骼是当前物体的候选。')
+  }else{
+    for(const v of viewports)v.overlay=null
+    updateSelection()
+    status(guide)
+  }
+}
+function capture(){
+  return {selected,point,selectedObject,statePreset,raw:JSON.stringify(plan)}
+}
+function restore(s,refit=false){
+  selected=s.selected;point=s.point;selectedObject=s.selectedObject
+  statePreset=s.statePreset
+  plan=JSON.parse(s.raw)
+  refresh(refit)
+}
+function history(backwards){
+  const [from,to]=backwards?[undo,redo]:[redo,undo]
+  if(!from.length)return
+  const s=from.pop()
+  to.push(capture())
+  restore(s,s.statePreset!==statePreset)
+  dirty=true;status(backwards?'已撤销。':'已重做。')
+}
+function finish(before,refit=false){
+  try{
+    plan=normalize(plan)
+    if(before.raw!==JSON.stringify(plan)){
+      undo.push(before);redo.length=0;dirty=true
+      if(undo.length>80)undo.shift()
+    }
+    refresh(refit)
+    return true
+  }catch(e){
+    restore(before);status(e.message,'error')
+    return false
+  }
+}
+function edit(fn,msg='',refit=false){
+  const before=capture()
+  try{
+    fn()
+    if(finish(before,refit)&&msg)status(msg,'ok')
+  }catch(e){restore(before);status(e.message,'error')}
+}
+function applyBindings(list){
+  if(!list.length)return
+  edit(()=>{plan.bindings[objects[selectedObject].name]=list},'已更新当前物体的蒙皮范围。')
+}
+function selectObject(index){
+  if(index<0||index>=objects.length)return
+  selectedObject=index
+  $('filter').value=''
+  $('candidates').scrollTop=0
+  updateBindings()
+}
+function swap(next,key){
+  plan=next
+  statePreset=key;selected=plan.bones.findIndex(x=>x.deform!==false)
+  selectedObject=0;point='head';place(false)
+}
+function addBone(){
+  const b=plan.bones[selected]
+  let k=1,name
+  do{name='joint.'+String(k++).padStart(2,'0')}while(plan.bones.some(x=>x.name===name))
+  const dir=mul(sub(b.tail,b.head),.66)
+  plan.bones.push({name,parent:b.name,head:[...b.tail],tail:sum(b.tail,dir)})
+  selected=plan.bones.length-1;point='tail'
+}
+function deleteBone(){
+  const b=plan.bones[selected]
+  plan.bones.splice(selected,1)
+  for(const x of plan.bones)if(x.parent===b.name)x.parent=b.parent
+  selected=Math.max(0,plan.bones.findIndex(x=>x.name===b.parent));point='tail'
+}
+function download(){
+  try{
+    const clean=normalize(plan)
+    const text=JSON.stringify(clean,null,2)+'\n'
+    const url=URL.createObjectURL(new Blob([text],{type:'application/json;charset=utf-8'}))
+    const a=document.createElement('a')
+    a.href=url
+    a.download=(clean.name.replace(/[^\p{L}\p{N} ._-]+/gu,'_').replace(/^\.+/,'').slice(0,64)||'Character')+'.rig-plan.json'
+    document.body.append(a);a.click();a.remove()
+    setTimeout(()=>URL.revokeObjectURL(url),30000)
+    dirty=false;updateHistory()
+    status('已生成 '+a.download+'，包含 '+clean.bones.length+' 根骨骼和 '+objects.length+' 个物体。','ok')
+  }catch(e){status(e.message,'error')}
+}
+async function loadFile(file){
+  if(!file)return
+  try{
+    if(file.size>16*1024*1024)throw Error('方案文件过大，请选择 16 MB 以内的 JSON。')
+    const raw=JSON.parse((await file.text()).replace(/^\uFEFF/,''))
+    const next=normalize(raw)
+    const missing=objects.filter(o=>!Array.isArray(raw.bindings?.[o.name])||!raw.bindings[o.name].length).length
+    $('preset').options[0].hidden=false
+    edit(()=>swap(next,'original'),'已导入 '+next.name+'。'+(missing?missing+' 个物体已按位置估算，请检查蒙皮范围。':''),true)
+  }catch(e){status('导入失败。'+e.message,'error')}
+  finally{$('json').value=''}
+}
+function bindFields(){
+  $('help').onclick=()=>$('manual').showModal()
+  $('dismiss').onclick=()=>$('manual').close()
+  $('import').onclick=()=>$('json').click()
+  $('json').onchange=e=>loadFile(e.target.files[0])
+  $('export').onclick=download
+  $('focus').onclick=focus
+  $('fit').onclick=fitAll
+  $('preset').onchange=e=>{
+    const key=e.target.value
+    if(key==='original'){e.target.value=statePreset;return}
+    edit(()=>swap(preset(key,plan.name),key),'已套用预设并估算物体范围。可撤销。',true)
+  }
+  $('viewMode').onchange=e=>{
+    for(const v of viewports)$(v.key).hidden=e.target.value!=='both'&&v.key!==e.target.value
+    resize()
+  }
+  $('mirror').onchange=$('link').onchange=hint
+  $('undo').onclick=()=>history(true)
+  $('redo').onclick=()=>history(false)
+  $('bone').onchange=e=>choose(+e.target.value)
+  $('prev').onclick=()=>choose(selected-1)
+  $('next').onclick=()=>choose(selected+1)
+  for(const el of $all('[data-point]'))el.onclick=()=>choose(selected,el.dataset.point)
+  $('place').onclick=()=>place(!placing)
+  $('advance').onclick=()=>point==='head'?choose(selected,'tail'):choose(selected+1,'head')
+  for(const [i,id] of ['x','y','z'].entries())$(id).onchange=e=>{
+    const value=e.target.valueAsNumber
+    if(!Number.isFinite(value)||Math.abs(value-mid[i])>span*1e5){updateNumbers();status('请填写接近模型的有效坐标。','error');return}
+    edit(()=>{const p=[...plan.bones[selected][point]];p[i]=value;writePoint(p)},'已更新骨点。')
+  }
+  $('radius').onchange=e=>{
+    const value=e.target.valueAsNumber,empty=!e.target.value
+    edit(()=>{if(empty)delete plan.bones[selected].radius;else plan.bones[selected].radius=value},'已更新影响半径。')
+  }
+  $('roll').onchange=e=>{
+    const value=e.target.valueAsNumber,empty=!e.target.value
+    edit(()=>{if(empty)delete plan.bones[selected].roll;else plan.bones[selected].roll=value},'已更新滚转角。')
+  }
+  $('rename').onchange=e=>{
+    const name=e.target.value.trim()
+    edit(()=>{
+      const old=plan.bones[selected].name
+      plan.bones[selected].name=name
+      for(const b of plan.bones)if(b.parent===old)b.parent=name
+      for(const key of Object.keys(plan.bindings))plan.bindings[key]=plan.bindings[key].map(t=>t===old?name:t)
+    },'已同步更新父骨和物体绑定。')
+  }
+  $('title').onchange=e=>edit(()=>{plan.name=e.target.value.trim()||'Character'})
+  $('parent').onchange=e=>edit(()=>{plan.bones[selected].parent=e.target.value===''?null:plan.bones[+e.target.value].name},'已更新父骨。')
+  $('deform').onchange=e=>edit(()=>{plan.bones[selected].deform=e.target.checked},'已检查并更新蒙皮候选。')
+  $('add').onclick=()=>{edit(addBone,'新骨已接在末端，请重命名并设置蒙皮范围。');$('rename').focus();$('rename').select()}
+  $('delete').onclick=()=>edit(deleteBone,'已删除此骨并更新子骨与蒙皮范围。')
+  $('reset').onclick=()=>edit(()=>swap(clone(initial),initialPreset),'已恢复打开页面时的方案。',true)
+  $('tabBone').onclick=()=>tab('bone')
+  $('tabBind').onclick=()=>tab('bind')
+  $('whichObject').onchange=e=>selectObject(+e.target.value)
+  $('filter').oninput=()=>{$('candidates').scrollTop=0;updateBindings()}
+  $('recommend').onclick=()=>applyBindings(suggest(objects[selectedObject],plan.bones))
+  $('single').onclick=()=>applyBindings([plan.bones[selected].name])
+  $('every').onclick=()=>applyBindings(plan.bones.filter(b=>b.deform!==false).map(b=>b.name))
+  window.addEventListener('keydown',e=>{
+    if($('manual').open||gestureOwner)return
+    if(e.key==='Escape'){place(false);return}
+    if(e.target.matches('input,textarea,select'))return
+    if((e.metaKey||e.ctrlKey)&&['KeyZ','KeyY'].includes(e.code)){
+      e.preventDefault();history(e.code==='KeyZ'&&!e.shiftKey);return
+    }
+    if(e.target.tagName!=='CANVAS'||mode!=='bone')return
+    const axes={ArrowLeft:[activeView.axis,-1],ArrowRight:[activeView.axis,1],ArrowUp:[2,1],ArrowDown:[2,-1]}
+    const a=axes[e.code]
+    if(!a)return
+    e.preventDefault()
+    edit(()=>{const p=[...plan.bones[selected][point]];p[a[0]]+=a[1]*pixelStep*(e.shiftKey?10:1);writePoint(p)})
+  })
+}
+function nearestPoint(v,x,y,threshold){
+  const pool=[]
+  for(let i=0;i<plan.bones.length;i++){
+    const bone=plan.bones[i],a=project(v,bone.head),b=project(v,bone.tail)
+    const d0=Math.hypot(x-a[0],y-a[1]),d1=Math.hypot(x-b[0],y-b[1])
+    if(Math.min(d0,d1)<=threshold){
+      for(const [key,d] of [['head',d0],['tail',d1]]){
+        if(d<=threshold)pool.push({i,key,d:d-(i===selected?(key===point?1.2:.5):0)})
+      }
+    }
+  }
+  if(pool.length)return pool.sort((a,b)=>a.d-b.d)[0]
+  let winner=null
+  for(const [i,bone] of plan.bones.entries()){
+    const a=project(v,bone.head),b=project(v,bone.tail)
+    const dx=b[0]-a[0],dy=b[1]-a[1]
+    const t=clamp(((x-a[0])*dx+(y-a[1])*dy)/(dx*dx+dy*dy||1),0,1)
+    const d=Math.hypot(x-a[0]-t*dx,y-a[1]-t*dy)
+    if(d<Math.min(7,threshold*.6)&&(!winner||d<winner.d))winner={i,key:t<.5?'head':'tail',d,segment:true}
+  }
+  return winner
+}
+function activate(v){
+  activeView=v
+  for(const other of viewports)$(other.key).classList.toggle('active',v===other)
+}
+function bindCanvas(v){
+  const el=v.el
+  const pointers=new Map()
+  let action=null
+  const local=e=>{const r=el.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]}
+  function flush(abort=false){
+    if(action?.type==='move'){
+      if(abort)restore(action.before)
+      else if(finish(action.before))status(guide)
+    }
+    action=null
+    el.style.cursor=placing?'crosshair':'grab'
+  }
+  const distance=()=>{const [a,b]=pointers.values();return Math.max(1,Math.hypot(a[0]-b[0],a[1]-b[1]))}
+  const center=()=>{const [a,b]=pointers.values();return [(a[0]+b[0])/2,(a[1]+b[1])/2]}
+  el.onfocus=()=>activate(v)
+  el.oncontextmenu=e=>e.preventDefault()
+  el.addEventListener('wheel',e=>{
+    e.preventDefault()
+    const f=clamp(-e.deltaY*(e.deltaMode?15:1),-160,160)
+    activate(v);zoom(v,Math.exp(f*.0029),...local(e))
+  },{passive:false})
+  el.onpointerdown=e=>{
+    if(e.button!==0&&e.button!==1||gestureOwner&&gestureOwner!==v)return
+    gestureOwner=v
+    e.preventDefault()
+    activate(v);el.focus({preventScroll:true})
+    el.setPointerCapture(e.pointerId)
+    const [x,y]=local(e)
+    pointers.set(e.pointerId,[x,y])
+    if(pointers.size===2){
+      flush()
+      action={type:'pinch',scale:v.zoom/distance(),target:unproject(v,...center())}
+      return
+    }
+    if(pointers.size>2)return
+    const hit=nearestPoint(v,x,y,e.pointerType==='touch'?16:9)
+    if(e.button===0&&mode==='bone'&&(placing||hit)){
+      if(!placing)choose(hit.i,hit.key)
+      if(!placing&&hit.segment){action={type:'select'};return}
+      const before=capture(),p=[...plan.bones[selected][point]]
+      if(placing){
+        const [u,z]=unproject(v,x,y);p[v.axis]=u;p[2]=z
+        writePoint(p);place(false)
+      }
+      action={type:'move',before,p,x,y}
+      el.style.cursor='grabbing'
+    }else{
+      action={type:'pan',x,y,cx:v.cx,cz:v.cz}
+      el.style.cursor='grabbing'
+    }
+  }
+  el.onpointermove=e=>{
+    const [x,y]=local(e)
+    if(!pointers.has(e.pointerId)||!action){
+      if(!action)el.style.cursor=placing?'crosshair':mode==='bind'||nearestPoint(v,x,y,9)?'pointer':'grab'
+      return
+    }
+    pointers.set(e.pointerId,[x,y])
+    const a=action
+    if(a.type==='pinch'){
+      if(pointers.size<2)return
+      v.zoom=clamp(distance()*a.scale,.3,20);v.s=v.baseScale*v.zoom
+      const [u,z]=center()
+      v.cx=a.target[0]-(u-v.w/2)/v.s
+      v.cz=a.target[1]+(z-v.oy)/v.s
+      draw()
+    }else if(a.type==='move'){
+      const p=[...a.p]
+      p[v.axis]+=(x-a.x)/v.s;p[2]-=(y-a.y)/v.s
+      writePoint(p)
+    }else if(a.type==='pan'){
+      v.cx=a.cx-(x-a.x)/v.s;v.cz=a.cz+(y-a.y)/v.s;draw()
+    }
+  }
+  function end(e){
+    if(!pointers.has(e.pointerId))return
+    pointers.delete(e.pointerId)
+    if(!pointers.size&&gestureOwner===v)gestureOwner=null
+    if(action?.type==='pan'&&mode==='bind'&&e.type==='pointerup'){
+      const [x,y]=local(e)
+      if(Math.hypot(x-action.x,y-action.y)<4)selectObject(objectAt(v,x,y))
+    }
+    if(!pointers.size||action?.type==='pinch'&&pointers.size<2)flush(e.type!=='pointerup')
+  }
+  el.onpointerup=el.onpointercancel=el.onlostpointercapture=end
+  el.addEventListener('dblclick',()=>{if(mode==='bind')focus()})
+  for(const button of $all('#'+v.key+' [data-scale]')){
+    button.onclick=()=>{activate(v);const k=Number(button.dataset.scale);zoom(v,k?1.35**k:0)}
+  }
+}
+function main(){
+  for(const o of objects)unpack(o)
+  const kind=extent[1]>extent[2]*1.32&&extent[1]>extent[0]?'beastTail':'human'
+  plan=provided?normalize(provided):preset(kind,objects.length===1?objects[0].name:'未命名角色')
+  initialPreset=statePreset=provided?'original':kind
+  selected=plan.bones.findIndex(x=>x.deform!==false)
+  initial=clone(plan)
+  $('preset').options[0].hidden=!provided
+  $('preset').options[0].disabled=true
+  options($('whichObject'),objects.map((o,i)=>[o.name,String(i)]))
+  for(const v of viewports){
+    v.el=$(v.id);v.ctx=v.el.getContext('2d')
+    v.base=raster(v);bindCanvas(v)
+  }
+  bindFields()
+  refresh()
+  resize()
+  const observer=new ResizeObserver(resize)
+  for(const v of viewports)observer.observe(v.el)
+  window.addEventListener('resize',resize)
+  $('wait').hidden=true
+  const missing=objects.filter(o=>!Array.isArray(provided?.bindings?.[o.name])||!provided.bindings[o.name].length)
+  if(missing.length)status('已按位置估算 '+missing.length+' 个物体的蒙皮范围，请逐一检查。')
+}
+try{main()}catch(e){
+  $('wait').textContent='无法打开标骨工作台。'+e.message
+  console.error(e)
+}
+})()
+</script>
+</body>
+</html>

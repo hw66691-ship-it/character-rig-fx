@@ -1,0 +1,44 @@
+{
+  "schema": "character-preview/1",
+  "title": "赤狐 · 烬",
+  "clip": "EmberRush",
+  "aliases": {
+    "Idle": "待机",
+    "Guard": "格挡",
+    "EmberRush": "焰刃突袭"
+  },
+  "anchors": {
+    "root": "root",
+    "hand.R": "hand.R",
+    "blade_base": "blade_base",
+    "blade_tip": "blade_tip"
+  },
+  "weightBone": "forearm.R",
+  "targets": [
+    [
+      0,
+      0.934,
+      1.46
+    ],
+    [
+      0,
+      0.934,
+      1.46
+    ]
+  ],
+  "fps": 50,
+  "view": {
+    "direction": [
+      1,
+      0.285,
+      0.545
+    ],
+    "target": [
+      0,
+      0.865,
+      0.557
+    ],
+    "ground": 0,
+    "zoom": 1.06
+  }
+}

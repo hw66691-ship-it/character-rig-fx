@@ -1,0 +1,4 @@
+interface:
+  display_name: "角色制作室 · 3D 建模、绑骨与特效"
+  short_description: "从角色设计与模型到骨骼蒙皮、换装握持、打击特效和可逐帧复查的演示"
+  default_prompt: "用 $character-rig-fx 检查我的素材，完成可编辑角色、骨骼蒙皮与代表动作，验证导出后骨链、手指和接触帧，交付可直接打开的离线演示。"

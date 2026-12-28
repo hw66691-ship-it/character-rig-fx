@@ -1,0 +1,12 @@
+{
+  "schema": "wear-plan/1",
+  "source": "Suit",
+  "armature": "AsterRig",
+  "max_distance": 0.115,
+  "max_influences": 4,
+  "min_surface_weight": 0.86,
+  "min_kept_weight": 0.84,
+  "targets": [
+    {"mesh":"Chestplate","bones":["spine_01","spine_02","spine_03"]}
+  ]
+}

@@ -1,0 +1,8 @@
+{"schema":"character-preview/1","title":"月灯水母","clip":"MoonDrift","aliases":{"MoonDrift":"月下漂浮"},"weightBone":"Fin3_03.L","fps":30,
+"view":{"direction":[0.145,0.062,1],"target":[0,0.253,0],"ground":-0.078,"zoom":1.026},
+"wake":{"seconds":0.855,"velocity":[-0.013,0.058,-0.079],"loop":true,"sources":[
+{"node":"Wake1.L","local":[0,0,0],"width":0.0054,"color":"#9D86FF"},
+{"node":"Wake1.R","local":[0,0,0],"width":0.0054,"color":"#9D86FF"},
+{"node":"Wake3.L","local":[0,0,0],"width":0.0067,"color":"#53F8FF"},
+{"node":"Wake3.R","local":[0,0,0],"width":0.0067,"color":"#53F8FF"}
+]}}

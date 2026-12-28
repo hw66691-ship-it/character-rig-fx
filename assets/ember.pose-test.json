@@ -1,0 +1,13 @@
+{
+  "schema": "pose-test/1",
+  "step_seconds": 1.2,
+  "stretch_limit": 1.6,
+  "steps": [
+    {"bone": "upper_arm.R", "axis": "Z", "degrees": -70},
+    {"bone": "forearm.R", "axis": "X", "degrees": 98},
+    {"bone": "hand.R", "axis": "Y", "degrees": -75},
+    {"bone": "thigh.L", "axis": "X", "degrees": -60},
+    {"bone": "shin.L", "axis": "X", "degrees": 85},
+    {"bone": "tail.01", "axis": "Z", "degrees": 55}
+  ]
+}

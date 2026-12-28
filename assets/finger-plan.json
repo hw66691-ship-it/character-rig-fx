@@ -1,0 +1,33 @@
+{
+  "schema": "finger-layer/1",
+  "armature": "Rig",
+  "base_action": "Reach",
+  "output_action": "Reach_Grip",
+  "side": "R",
+  "wrist": "hand.R",
+  "clip": "TakeHold_r",
+  "axis_wxyz": [
+    0.70710678,
+    0,
+    0,
+    0.70710678
+  ],
+  "axes_wxyz": {},
+  "bones": {
+    "index_01_r": "index.01.R",
+    "index_02_r": "index.02.R",
+    "index_03_r": "index.03.R",
+    "middle_01_r": "middle.01.R",
+    "middle_02_r": "middle.02.R",
+    "middle_03_r": "middle.03.R",
+    "ring_01_r": "ring.01.R",
+    "ring_02_r": "ring.02.R",
+    "ring_03_r": "ring.03.R",
+    "pinky_01_r": "pinky.01.R",
+    "pinky_02_r": "pinky.02.R",
+    "pinky_03_r": "pinky.03.R",
+    "thumb_01_r": "thumb.01.R",
+    "thumb_02_r": "thumb.02.R",
+    "thumb_03_r": "thumb.03.R"
+  }
+}

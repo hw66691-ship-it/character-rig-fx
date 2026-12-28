@@ -1,0 +1,606 @@
+{
+  "schema": "garment-pattern-check/1",
+  "source": "seabreeze.pattern.json",
+  "status": "pass",
+  "units_in_meter": 100,
+  "curvature_coords": "relative",
+  "summary": {
+    "panels": 4,
+    "edges": 26,
+    "stitches": 10,
+    "referenced_edges": 20,
+    "unreferenced_edges": 6,
+    "errors": 0,
+    "warnings": 0
+  },
+  "policy": {
+    "mismatch": "abs(delta) - sum(error_bounds) > max(0.5 cm, 5% of longer seam edge)",
+    "length_unit": "cm",
+    "edge_index_base": 0,
+    "stitch_number_base": 1
+  },
+  "panels": [
+    {
+      "id": "P01",
+      "name": "前衣片",
+      "closed": true,
+      "perimeter_cm": 202.16319391513275,
+      "edges": [
+        {
+          "index": 0,
+          "kind": "cubic",
+          "length_cm": 46.06653924606313,
+          "error_bound_cm": 0.0002890875067933507,
+          "stitches": [],
+          "endpoints": [
+            0,
+            1
+          ]
+        },
+        {
+          "index": 1,
+          "kind": "line",
+          "length_cm": 35.014282800023196,
+          "error_bound_cm": 0,
+          "stitches": [
+            "S04"
+          ],
+          "endpoints": [
+            1,
+            2
+          ]
+        },
+        {
+          "index": 2,
+          "kind": "cubic",
+          "length_cm": 22.605377986742283,
+          "error_bound_cm": 0.00023606533438780275,
+          "stitches": [
+            "S06"
+          ],
+          "endpoints": [
+            2,
+            3
+          ]
+        },
+        {
+          "index": 3,
+          "kind": "line",
+          "length_cm": 11.40175425099138,
+          "error_bound_cm": 0,
+          "stitches": [
+            "S01"
+          ],
+          "endpoints": [
+            3,
+            4
+          ]
+        },
+        {
+          "index": 4,
+          "kind": "circle",
+          "length_cm": 18.053824593555895,
+          "error_bound_cm": 0.0,
+          "stitches": [],
+          "endpoints": [
+            4,
+            5
+          ]
+        },
+        {
+          "index": 5,
+          "kind": "line",
+          "length_cm": 11.40175425099138,
+          "error_bound_cm": 0,
+          "stitches": [
+            "S02"
+          ],
+          "endpoints": [
+            5,
+            6
+          ]
+        },
+        {
+          "index": 6,
+          "kind": "cubic",
+          "length_cm": 22.605377986742287,
+          "error_bound_cm": 0.00023606533438069732,
+          "stitches": [
+            "S05"
+          ],
+          "endpoints": [
+            6,
+            7
+          ]
+        },
+        {
+          "index": 7,
+          "kind": "line",
+          "length_cm": 35.014282800023196,
+          "error_bound_cm": 0,
+          "stitches": [
+            "S03"
+          ],
+          "endpoints": [
+            7,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P02",
+      "name": "后衣片",
+      "closed": true,
+      "perimeter_cm": 196.7387763239867,
+      "edges": [
+        {
+          "index": 0,
+          "kind": "quadratic",
+          "length_cm": 46.195614438635594,
+          "error_bound_cm": 0.0002838908685731667,
+          "stitches": [],
+          "endpoints": [
+            0,
+            1
+          ]
+        },
+        {
+          "index": 1,
+          "kind": "line",
+          "length_cm": 35.014282800023196,
+          "error_bound_cm": 0,
+          "stitches": [
+            "S03"
+          ],
+          "endpoints": [
+            1,
+            2
+          ]
+        },
+        {
+          "index": 2,
+          "kind": "quadratic",
+          "length_cm": 21.59531537252016,
+          "error_bound_cm": 0.00024499834879243565,
+          "stitches": [
+            "S07"
+          ],
+          "endpoints": [
+            2,
+            3
+          ]
+        },
+        {
+          "index": 3,
+          "kind": "line",
+          "length_cm": 11.40175425099138,
+          "error_bound_cm": 0,
+          "stitches": [
+            "S02"
+          ],
+          "endpoints": [
+            3,
+            4
+          ]
+        },
+        {
+          "index": 4,
+          "kind": "quadratic",
+          "length_cm": 14.520457038281666,
+          "error_bound_cm": 0.00017748900068514928,
+          "stitches": [],
+          "endpoints": [
+            4,
+            5
+          ]
+        },
+        {
+          "index": 5,
+          "kind": "line",
+          "length_cm": 11.40175425099138,
+          "error_bound_cm": 0,
+          "stitches": [
+            "S01"
+          ],
+          "endpoints": [
+            5,
+            6
+          ]
+        },
+        {
+          "index": 6,
+          "kind": "quadratic",
+          "length_cm": 21.59531537252016,
+          "error_bound_cm": 0.0002449983487853302,
+          "stitches": [
+            "S08"
+          ],
+          "endpoints": [
+            6,
+            7
+          ]
+        },
+        {
+          "index": 7,
+          "kind": "line",
+          "length_cm": 35.014282800023196,
+          "error_bound_cm": 0,
+          "stitches": [
+            "S04"
+          ],
+          "endpoints": [
+            7,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P03",
+      "name": "左袖片",
+      "closed": true,
+      "perimeter_cm": 99.9243370690631,
+      "edges": [
+        {
+          "index": 0,
+          "kind": "line",
+          "length_cm": 32.0,
+          "error_bound_cm": 0,
+          "stitches": [],
+          "endpoints": [
+            0,
+            1
+          ]
+        },
+        {
+          "index": 1,
+          "kind": "line",
+          "length_cm": 12.165525060596439,
+          "error_bound_cm": 0,
+          "stitches": [
+            "S09"
+          ],
+          "endpoints": [
+            1,
+            2
+          ]
+        },
+        {
+          "index": 2,
+          "kind": "quadratic",
+          "length_cm": 21.582665095740282,
+          "error_bound_cm": 0.00029104244060640383,
+          "stitches": [
+            "S07"
+          ],
+          "endpoints": [
+            2,
+            3
+          ]
+        },
+        {
+          "index": 3,
+          "kind": "quadratic",
+          "length_cm": 22.010621852129944,
+          "error_bound_cm": 0.00023785988627444965,
+          "stitches": [
+            "S05"
+          ],
+          "endpoints": [
+            3,
+            4
+          ]
+        },
+        {
+          "index": 4,
+          "kind": "line",
+          "length_cm": 12.165525060596439,
+          "error_bound_cm": 0,
+          "stitches": [
+            "S09"
+          ],
+          "endpoints": [
+            4,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P04",
+      "name": "右袖片",
+      "closed": true,
+      "perimeter_cm": 99.9243370690631,
+      "edges": [
+        {
+          "index": 0,
+          "kind": "line",
+          "length_cm": 32.0,
+          "error_bound_cm": 0,
+          "stitches": [],
+          "endpoints": [
+            0,
+            1
+          ]
+        },
+        {
+          "index": 1,
+          "kind": "line",
+          "length_cm": 12.165525060596439,
+          "error_bound_cm": 0,
+          "stitches": [
+            "S10"
+          ],
+          "endpoints": [
+            1,
+            2
+          ]
+        },
+        {
+          "index": 2,
+          "kind": "quadratic",
+          "length_cm": 22.010621852129944,
+          "error_bound_cm": 0.00023785988627444965,
+          "stitches": [
+            "S06"
+          ],
+          "endpoints": [
+            2,
+            3
+          ]
+        },
+        {
+          "index": 3,
+          "kind": "quadratic",
+          "length_cm": 21.582665095740282,
+          "error_bound_cm": 0.0002910424406028511,
+          "stitches": [
+            "S08"
+          ],
+          "endpoints": [
+            3,
+            4
+          ]
+        },
+        {
+          "index": 4,
+          "kind": "line",
+          "length_cm": 12.165525060596439,
+          "error_bound_cm": 0,
+          "stitches": [
+            "S10"
+          ],
+          "endpoints": [
+            4,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "stitches": [
+    {
+      "id": "S01",
+      "sides": [
+        {
+          "panel": "前衣片",
+          "panel_id": "P01",
+          "edge": 3,
+          "length_cm": 11.40175425099138
+        },
+        {
+          "panel": "后衣片",
+          "panel_id": "P02",
+          "edge": 5,
+          "length_cm": 11.40175425099138
+        }
+      ],
+      "status": "pass",
+      "difference_cm": 0.0,
+      "right_wrong": false,
+      "difference_percent": 0.0,
+      "threshold_cm": 0.570087712549569
+    },
+    {
+      "id": "S02",
+      "sides": [
+        {
+          "panel": "前衣片",
+          "panel_id": "P01",
+          "edge": 5,
+          "length_cm": 11.40175425099138
+        },
+        {
+          "panel": "后衣片",
+          "panel_id": "P02",
+          "edge": 3,
+          "length_cm": 11.40175425099138
+        }
+      ],
+      "status": "pass",
+      "difference_cm": 0.0,
+      "right_wrong": false,
+      "difference_percent": 0.0,
+      "threshold_cm": 0.570087712549569
+    },
+    {
+      "id": "S03",
+      "sides": [
+        {
+          "panel": "前衣片",
+          "panel_id": "P01",
+          "edge": 7,
+          "length_cm": 35.014282800023196
+        },
+        {
+          "panel": "后衣片",
+          "panel_id": "P02",
+          "edge": 1,
+          "length_cm": 35.014282800023196
+        }
+      ],
+      "status": "pass",
+      "difference_cm": 0.0,
+      "right_wrong": false,
+      "difference_percent": 0.0,
+      "threshold_cm": 1.7507141400011599
+    },
+    {
+      "id": "S04",
+      "sides": [
+        {
+          "panel": "前衣片",
+          "panel_id": "P01",
+          "edge": 1,
+          "length_cm": 35.014282800023196
+        },
+        {
+          "panel": "后衣片",
+          "panel_id": "P02",
+          "edge": 7,
+          "length_cm": 35.014282800023196
+        }
+      ],
+      "status": "pass",
+      "difference_cm": 0.0,
+      "right_wrong": false,
+      "difference_percent": 0.0,
+      "threshold_cm": 1.7507141400011599
+    },
+    {
+      "id": "S05",
+      "sides": [
+        {
+          "panel": "前衣片",
+          "panel_id": "P01",
+          "edge": 6,
+          "length_cm": 22.605377986742287
+        },
+        {
+          "panel": "左袖片",
+          "panel_id": "P03",
+          "edge": 3,
+          "length_cm": 22.010621852129944
+        }
+      ],
+      "status": "pass",
+      "difference_cm": 0.5947561346123429,
+      "right_wrong": false,
+      "difference_percent": 2.631038220025157,
+      "threshold_cm": 1.1302688993371144
+    },
+    {
+      "id": "S06",
+      "sides": [
+        {
+          "panel": "前衣片",
+          "panel_id": "P01",
+          "edge": 2,
+          "length_cm": 22.605377986742283
+        },
+        {
+          "panel": "右袖片",
+          "panel_id": "P04",
+          "edge": 2,
+          "length_cm": 22.010621852129944
+        }
+      ],
+      "status": "pass",
+      "difference_cm": 0.5947561346123393,
+      "right_wrong": false,
+      "difference_percent": 2.6310382200251414,
+      "threshold_cm": 1.1302688993371142
+    },
+    {
+      "id": "S07",
+      "sides": [
+        {
+          "panel": "后衣片",
+          "panel_id": "P02",
+          "edge": 2,
+          "length_cm": 21.59531537252016
+        },
+        {
+          "panel": "左袖片",
+          "panel_id": "P03",
+          "edge": 2,
+          "length_cm": 21.582665095740282
+        }
+      ],
+      "status": "pass",
+      "difference_cm": 0.012650276779879732,
+      "right_wrong": false,
+      "difference_percent": 0.05857880082629908,
+      "threshold_cm": 1.079765768626008
+    },
+    {
+      "id": "S08",
+      "sides": [
+        {
+          "panel": "后衣片",
+          "panel_id": "P02",
+          "edge": 6,
+          "length_cm": 21.59531537252016
+        },
+        {
+          "panel": "右袖片",
+          "panel_id": "P04",
+          "edge": 3,
+          "length_cm": 21.582665095740282
+        }
+      ],
+      "status": "pass",
+      "difference_cm": 0.012650276779879732,
+      "right_wrong": false,
+      "difference_percent": 0.05857880082629908,
+      "threshold_cm": 1.079765768626008
+    },
+    {
+      "id": "S09",
+      "sides": [
+        {
+          "panel": "左袖片",
+          "panel_id": "P03",
+          "edge": 1,
+          "length_cm": 12.165525060596439
+        },
+        {
+          "panel": "左袖片",
+          "panel_id": "P03",
+          "edge": 4,
+          "length_cm": 12.165525060596439
+        }
+      ],
+      "status": "pass",
+      "difference_cm": 0.0,
+      "right_wrong": false,
+      "difference_percent": 0.0,
+      "threshold_cm": 0.608276253029822
+    },
+    {
+      "id": "S10",
+      "sides": [
+        {
+          "panel": "右袖片",
+          "panel_id": "P04",
+          "edge": 1,
+          "length_cm": 12.165525060596439
+        },
+        {
+          "panel": "右袖片",
+          "panel_id": "P04",
+          "edge": 4,
+          "length_cm": 12.165525060596439
+        }
+      ],
+      "status": "pass",
+      "difference_cm": 0.0,
+      "right_wrong": false,
+      "difference_percent": 0.0,
+      "threshold_cm": 0.608276253029822
+    }
+  ],
+  "issues": [],
+  "sha256": "0ee32f1bea20da0e1a22f02880c8326cdd9e9b7b29d051d63070c9568ce3e2f6"
+}

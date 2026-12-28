@@ -1,0 +1,27 @@
+{
+  "schema": "attack-cues/1",
+  "id": "ember-rush",
+  "name": "焰刃突袭",
+  "timeUnit": "s",
+  "duration": 1.36,
+  "seed": 417,
+  "palette": {
+    "ink": "#320F2D",
+    "body": "#D64019",
+    "edge": "#FF9627",
+    "core": "#FFF0AD",
+    "guard": "#70DBFF"
+  },
+  "anchors": ["root", "hand.R", "blade_base", "blade_tip", "target.chest"],
+  "contacts": [0.46, 0.82],
+  "cues": [
+    {"id":"windup", "label":"出招", "start":0.00, "end":0.22, "when":"always", "anchor":"root",         "space":"follow", "count":10, "color":"body"},
+    {"id":"charge", "label":"蓄力", "start":0.12, "end":0.40, "when":"always", "anchor":"hand.R",       "space":"follow", "count":38, "color":"edge"},
+    {"id":"slash",  "label":"挥斩", "start":0.30, "end":0.57, "when":"always", "anchor":"blade_tip",    "space":"trail",  "count":24, "color":"core"},
+    {"id":"hit",    "label":"命中", "start":0.46, "end":0.81, "when":"hit",    "anchor":"target.chest", "space":"impact", "count":56, "color":"edge"},
+    {"id":"block",  "label":"格挡", "start":0.46, "end":0.90, "when":"block",  "anchor":"target.chest", "space":"impact", "count":28, "color":"guard"},
+    {"id":"miss",   "label":"落空", "start":0.46, "end":0.92, "when":"miss",   "anchor":"blade_tip",    "space":"world",  "count":12, "color":"body"},
+    {"id":"second", "label":"二段", "start":0.66, "end":1.01, "when":"hit",    "anchor":"blade_tip",    "space":"trail",  "count":42, "color":"edge"},
+    {"id":"embers", "label":"余烬", "start":0.89, "end":1.36, "when":"always", "anchor":"blade_tip",    "space":"world",  "count":32, "color":"body"}
+  ]
+}

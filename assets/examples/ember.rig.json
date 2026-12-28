@@ -1,0 +1,610 @@
+{
+  "schema": "rig-plan/1",
+  "name": "Ember",
+  "bones": [
+    {
+      "name": "root",
+      "parent": null,
+      "head": [
+        0,
+        0,
+        0
+      ],
+      "tail": [
+        0,
+        0,
+        0.15
+      ],
+      "deform": false
+    },
+    {
+      "name": "pelvis",
+      "parent": "root",
+      "head": [
+        0,
+        0,
+        0.625
+      ],
+      "tail": [
+        0,
+        0,
+        0.734
+      ],
+      "radius": 0.128
+    },
+    {
+      "name": "spine",
+      "parent": "pelvis",
+      "head": [
+        0,
+        0,
+        0.734
+      ],
+      "tail": [
+        0,
+        0,
+        0.869
+      ],
+      "radius": 0.117
+    },
+    {
+      "name": "chest",
+      "parent": "spine",
+      "head": [
+        0,
+        0,
+        0.869
+      ],
+      "tail": [
+        0,
+        0,
+        1.012
+      ],
+      "radius": 0.151
+    },
+    {
+      "name": "neck",
+      "parent": "chest",
+      "head": [
+        0,
+        0,
+        1.012
+      ],
+      "tail": [
+        0,
+        -0.012,
+        1.106
+      ],
+      "radius": 0.077
+    },
+    {
+      "name": "head",
+      "parent": "neck",
+      "head": [
+        0,
+        -0.012,
+        1.106
+      ],
+      "tail": [
+        0,
+        -0.012,
+        1.437
+      ],
+      "radius": 0.185
+    },
+    {
+      "name": "thigh.L",
+      "parent": "pelvis",
+      "head": [
+        0.103,
+        0,
+        0.643
+      ],
+      "tail": [
+        0.127,
+        -0.036,
+        0.373
+      ],
+      "radius": 0.102
+    },
+    {
+      "name": "shin.L",
+      "parent": "thigh.L",
+      "head": [
+        0.127,
+        -0.036,
+        0.373
+      ],
+      "tail": [
+        0.148,
+        0,
+        0.116
+      ],
+      "radius": 0.097
+    },
+    {
+      "name": "foot.L",
+      "parent": "shin.L",
+      "head": [
+        0.148,
+        0,
+        0.116
+      ],
+      "tail": [
+        0.165,
+        -0.167,
+        0.063
+      ],
+      "radius": 0.066
+    },
+    {
+      "name": "clavicle.L",
+      "parent": "chest",
+      "head": [
+        0.037,
+        0,
+        0.994
+      ],
+      "tail": [
+        0.194,
+        0,
+        0.991
+      ],
+      "radius": 0.061
+    },
+    {
+      "name": "upper_arm.L",
+      "parent": "clavicle.L",
+      "head": [
+        0.194,
+        0,
+        0.991
+      ],
+      "tail": [
+        0.372,
+        -0.018,
+        0.817
+      ],
+      "radius": 0.064
+    },
+    {
+      "name": "forearm.L",
+      "parent": "upper_arm.L",
+      "head": [
+        0.372,
+        -0.018,
+        0.817
+      ],
+      "tail": [
+        0.539,
+        -0.065,
+        0.665
+      ],
+      "radius": 0.062
+    },
+    {
+      "name": "hand.L",
+      "parent": "forearm.L",
+      "head": [
+        0.539,
+        -0.065,
+        0.665
+      ],
+      "tail": [
+        0.617,
+        -0.09,
+        0.591
+      ],
+      "radius": 0.054
+    },
+    {
+      "name": "ear.L",
+      "parent": "head",
+      "head": [
+        0.136,
+        0.019,
+        1.296
+      ],
+      "tail": [
+        0.21,
+        0.044,
+        1.587
+      ],
+      "radius": 0.051
+    },
+    {
+      "name": "thigh.R",
+      "parent": "pelvis",
+      "head": [
+        -0.103,
+        0,
+        0.643
+      ],
+      "tail": [
+        -0.127,
+        -0.036,
+        0.373
+      ],
+      "radius": 0.102
+    },
+    {
+      "name": "shin.R",
+      "parent": "thigh.R",
+      "head": [
+        -0.127,
+        -0.036,
+        0.373
+      ],
+      "tail": [
+        -0.148,
+        0,
+        0.116
+      ],
+      "radius": 0.097
+    },
+    {
+      "name": "foot.R",
+      "parent": "shin.R",
+      "head": [
+        -0.148,
+        0,
+        0.116
+      ],
+      "tail": [
+        -0.165,
+        -0.167,
+        0.063
+      ],
+      "radius": 0.066
+    },
+    {
+      "name": "clavicle.R",
+      "parent": "chest",
+      "head": [
+        -0.037,
+        0,
+        0.994
+      ],
+      "tail": [
+        -0.194,
+        0,
+        0.991
+      ],
+      "radius": 0.061
+    },
+    {
+      "name": "upper_arm.R",
+      "parent": "clavicle.R",
+      "head": [
+        -0.194,
+        0,
+        0.991
+      ],
+      "tail": [
+        -0.372,
+        -0.018,
+        0.817
+      ],
+      "radius": 0.064
+    },
+    {
+      "name": "forearm.R",
+      "parent": "upper_arm.R",
+      "head": [
+        -0.372,
+        -0.018,
+        0.817
+      ],
+      "tail": [
+        -0.539,
+        -0.065,
+        0.665
+      ],
+      "radius": 0.062
+    },
+    {
+      "name": "hand.R",
+      "parent": "forearm.R",
+      "head": [
+        -0.539,
+        -0.065,
+        0.665
+      ],
+      "tail": [
+        -0.617,
+        -0.09,
+        0.591
+      ],
+      "radius": 0.054
+    },
+    {
+      "name": "ear.R",
+      "parent": "head",
+      "head": [
+        -0.136,
+        0.019,
+        1.296
+      ],
+      "tail": [
+        -0.21,
+        0.044,
+        1.587
+      ],
+      "radius": 0.051
+    },
+    {
+      "name": "tail.01",
+      "parent": "pelvis",
+      "head": [
+        0,
+        0.118,
+        0.682
+      ],
+      "tail": [
+        0.052,
+        0.237,
+        0.636
+      ],
+      "radius": 0.064
+    },
+    {
+      "name": "tail.02",
+      "parent": "tail.01",
+      "head": [
+        0.052,
+        0.237,
+        0.636
+      ],
+      "tail": [
+        0.153,
+        0.329,
+        0.542
+      ],
+      "radius": 0.099
+    },
+    {
+      "name": "tail.03",
+      "parent": "tail.02",
+      "head": [
+        0.153,
+        0.329,
+        0.542
+      ],
+      "tail": [
+        0.243,
+        0.391,
+        0.431
+      ],
+      "radius": 0.126
+    },
+    {
+      "name": "tail.04",
+      "parent": "tail.03",
+      "head": [
+        0.243,
+        0.391,
+        0.431
+      ],
+      "tail": [
+        0.298,
+        0.383,
+        0.309
+      ],
+      "radius": 0.113
+    },
+    {
+      "name": "tail.05",
+      "parent": "tail.04",
+      "head": [
+        0.298,
+        0.383,
+        0.309
+      ],
+      "tail": [
+        0.307,
+        0.332,
+        0.193
+      ],
+      "radius": 0.076
+    },
+    {
+      "name": "scarf.01",
+      "parent": "chest",
+      "head": [
+        0,
+        0.13,
+        1.024
+      ],
+      "tail": [
+        0,
+        0.156,
+        0.941
+      ],
+      "radius": 0.041
+    },
+    {
+      "name": "scarf.02",
+      "parent": "scarf.01",
+      "head": [
+        0,
+        0.156,
+        0.941
+      ],
+      "tail": [
+        0,
+        0.163,
+        0.841
+      ],
+      "radius": 0.041
+    },
+    {
+      "name": "scarf.03",
+      "parent": "scarf.02",
+      "head": [
+        0,
+        0.163,
+        0.841
+      ],
+      "tail": [
+        0,
+        0.186,
+        0.745
+      ],
+      "radius": 0.041
+    },
+    {
+      "name": "blade_base",
+      "parent": "hand.R",
+      "head": [
+        -0.6620000004768372,
+        -0.19499999284744263,
+        0.6489999890327454
+      ],
+      "tail": [
+        -0.6620000004768372,
+        -0.19499999284744263,
+        0.7009999752044678
+      ],
+      "deform": false
+    },
+    {
+      "name": "blade_tip",
+      "parent": "hand.R",
+      "head": [
+        -1.1480000019073486,
+        -0.9309999942779541,
+        0.8149999976158142
+      ],
+      "tail": [
+        -1.1480000019073486,
+        -0.9309999942779541,
+        0.8669999837875366
+      ],
+      "deform": false
+    }
+  ],
+  "bindings": {
+    "Vulpine profile": [
+      "head"
+    ],
+    "Nose and smile": [
+      "head"
+    ],
+    "Amberlight eye.L": [
+      "head"
+    ],
+    "Amberlight eye.R": [
+      "head"
+    ],
+    "Tufted ear.L": [
+      "ear.L"
+    ],
+    "Tufted ear.R": [
+      "ear.R"
+    ],
+    "Swept flame fringe": [
+      "head"
+    ],
+    "Layered nape": [
+      "head"
+    ],
+    "Throat": [
+      "neck",
+      "head"
+    ],
+    "Indigo jacket": [
+      "pelvis",
+      "spine",
+      "chest"
+    ],
+    "Split coat.L": [
+      "pelvis",
+      "thigh.L"
+    ],
+    "Split coat.R": [
+      "pelvis",
+      "thigh.R"
+    ],
+    "Three strand belt": [
+      "pelvis"
+    ],
+    "Spiral pleats.L": [
+      "pelvis",
+      "thigh.L",
+      "shin.L"
+    ],
+    "Copper collar.L": [
+      "shin.L"
+    ],
+    "Boot and sole.L": [
+      "foot.L"
+    ],
+    "Spat and copper trim.L": [
+      "shin.L",
+      "foot.L"
+    ],
+    "Spiral pleats.R": [
+      "pelvis",
+      "thigh.R",
+      "shin.R"
+    ],
+    "Copper collar.R": [
+      "shin.R"
+    ],
+    "Boot and sole.R": [
+      "foot.R"
+    ],
+    "Spat and copper trim.R": [
+      "shin.R",
+      "foot.R"
+    ],
+    "Fox arm.L": [
+      "upper_arm.L",
+      "forearm.L"
+    ],
+    "Jade pauldron.L": [
+      "upper_arm.L"
+    ],
+    "Inlaid bracer.L": [
+      "forearm.L"
+    ],
+    "Gauntlet.L": [
+      "hand.L"
+    ],
+    "Fox arm.R": [
+      "upper_arm.R",
+      "forearm.R"
+    ],
+    "Jade pauldron.R": [
+      "upper_arm.R"
+    ],
+    "Inlaid bracer.R": [
+      "forearm.R"
+    ],
+    "Gauntlet.R": [
+      "hand.R"
+    ],
+    "One swept brush": [
+      "tail.01",
+      "tail.02",
+      "tail.03",
+      "tail.04",
+      "tail.05"
+    ],
+    "Twisted scarf": [
+      "chest",
+      "neck"
+    ],
+    "Twin scarf ends": [
+      "scarf.01",
+      "scarf.02",
+      "scarf.03"
+    ],
+    "Braided hilt and guard": [
+      "hand.R"
+    ],
+    "Flame temper": [
+      "hand.R"
+    ]
+  }
+}

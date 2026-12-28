@@ -1,0 +1,7 @@
+{
+  "schema": "rig-delivery/1",
+  "chains": [["Dock", "Turret", "Iris"]],
+  "weighted": ["Dock", "Turret", "Iris"],
+  "actions": {"sweep": {"seconds": 2, "turn_deg": {"Turret": 50, "Iris": 32}}},
+  "limits": {"influences": 1, "triangles": 3200, "bytes": 180000}
+}

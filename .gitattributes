@@ -1,0 +1,12 @@
+* text=auto eol=lf
+*.blend binary
+*.glb binary
+*.jpg binary
+*.png binary
+*.gif binary
+*.webp binary
+*.pdf binary
+assets/player/runtime.js -text -diff linguist-vendored
+assets/examples/*.html -text -diff linguist-generated
+assets/examples/*.json linguist-generated
+docs/media/* linguist-documentation
